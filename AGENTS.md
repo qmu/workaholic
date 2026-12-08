@@ -5,14 +5,10 @@ This repository develops **`workaholic`**, [qmu](https://qmu.co.jp)'s multi-harn
 ## Design Rules
 
 1. **Single source of truth via MCP**: Never commit mirrored policy copies or generated `outputs/` bundles. Engineering policies and design patterns are queried live from `https://mcp.qmu.co.jp/mcp` (`qmu` MCP server, no authentication required).
-2. **Zero build step**: Edit [`plugins/workaholic/`](./plugins/workaholic/) and the root manifests directly. Keep all skills agent-neutral (no harness-specific path variables or shell-script wrappers).
-3. **Lockstep metadata across all 5 harnesses**:
-   - **Claude Code**: `.claude-plugin/marketplace.json`, `plugins/workaholic/.claude-plugin/plugin.json`
-   - **OpenAI Codex**: `.agents/plugins/marketplace.json`, `plugins/workaholic/.codex-plugin/plugin.json`, `plugins/workaholic/.codex-plugin/mcp.json`
-   - **Antigravity**: `plugins/workaholic/plugin.json`, `plugins/workaholic/mcp_config.json`, `plugins/workaholic/rules/AGENTS.md`, `plugins/workaholic/assets/logo.svg`
-   - **OpenCode**: `package.json` (`main` / `exports` -> `plugins/workaholic/opencode/index.mjs`), `opencode.json`
-   - **Pi**: `package.json` (`pi.skills`, `pi.extensions` -> `plugins/workaholic/pi/qmu-mcp.ts`, `peerDependencies.@sinclair/typebox = "*"`)
-   - **Shared Skills**: `plugins/workaholic/skills/{qmu-policies,ticket,drive,story,ship}/SKILL.md`
+2. **Zero install-time build**: Edit [`plugins/workaholic/`](./plugins/workaholic/) directly. Keep skills agent-neutral (no harness-specific path variables or shell-script wrappers), each `SKILL.md` under 4 KB, with shared detail in `plugins/workaholic/references/`.
+3. **Single-source metadata**: [`plugin.spec.json`](./plugin.spec.json) holds the name, version, description, MCP server, and skill list. `node scripts/sync-manifests.mjs` writes the committed projections for all 5 harnesses (Claude Code and Codex marketplaces and manifests, Antigravity `plugin.json` / `mcp_config.json`, `opencode.json`, shared `package.json` fields) and stamps the MCP constants into `opencode/index.mjs` and `pi/qmu-mcp.ts`. Never hand-edit a projection.
+   - **Layers**: L1 policy access (`qmu` MCP, `qmu-policies`) and L2 record contract (`references/`) depend on nothing; L3 workflow skills link to L1 and L2; L4 harness projections are generated.
+   - **Scope**: unattended loops, Slack delivery, and scheduling stay out of this plugin.
 4. **Worktree & `.workaholic/` discipline**:
    - Develop changes inside an isolated `git worktree` under `.worktrees/<slug>` on a `work/<slug>` branch and commit in logical, reviewable units.
    - Keep repository documentation and `.workaholic/` artifacts in **English**. Never generate `index.md` files under `.workaholic/` and never delete historical records.

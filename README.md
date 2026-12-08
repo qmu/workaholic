@@ -62,15 +62,13 @@ Pi reads the `pi` field in [`package.json`](./package.json), loading all skills 
 
 ## Live Engineering Standards (`qmu` MCP)
 
-Canonical articles published on [qmu.co.jp](https://qmu.co.jp) are queried on demand from `https://mcp.qmu.co.jp/mcp` (`collection: "docs"`) in both English (`/en/<series>/<slug>`) and Japanese (`/<series>/<slug>`):
+Canonical articles published on [qmu.co.jp](https://qmu.co.jp) are queried live on demand from `https://mcp.qmu.co.jp/mcp` (`collection: "docs"`) rather than duplicated in this repository:
 
 | Tool (`qmu` MCP / Pi Extension) | Description | Arguments |
 | :--- | :--- | :--- |
-| `search_content` / `qmu_search_content` | Search published policies and design patterns | `query` (string), `limit` (1–50, optional) |
-| `get_article` / `qmu_get_article` | Read a full article or series overview by path | `collection`: `"docs"`, `path`: e.g. `"/en/design"` or `"/en/implementation/test"` |
+| `search_content` / `qmu_search_content` | Search published articles by keyword | `query` (string), `limit` (1–50, optional) |
+| `get_article` / `qmu_get_article` | Read a full article or root/series index by path | `collection`: `"docs"`, `path`: e.g. `"/en"` or `"/"` |
 | `list_collections` / `qmu_list_collections` | List content collections and schemas | `{}` |
-
-Agents apply the four engineering pillars — **Planning** (`/en/planning`), **Design** (`/en/design`), **Implementation** (`/en/implementation`), and **Operation** (`/en/operation`) — alongside **Design Patterns** (`/en/design-patterns`).
 
 ---
 

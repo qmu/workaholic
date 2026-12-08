@@ -1,18 +1,10 @@
-# Workaholic: qmu Standards & Repository-Native Workflows
+# Workaholic: qmu MCP & Repository-Native Workflows
 
-This plugin connects your coding agent to live [qmu](https://qmu.co.jp) engineering standards via `https://mcp.qmu.co.jp/mcp` (MCP server `qmu`, no authentication required) and establishes lightweight, repository-native development records under `.workaholic/`.
+This plugin connects your coding agent to [qmu](https://qmu.co.jp)'s live knowledge base via `https://mcp.qmu.co.jp/mcp` (MCP server `qmu`, no authentication required) and establishes lightweight, repository-native development records under `.workaholic/`.
 
-## 1. Live Engineering Policies via MCP
+## 1. Live Engineering Standards via MCP
 
-No local policy hard copies exist. Always read canonical articles on demand via the `qmu` MCP server (`search_content`, `get_article` on `collection: "docs"`; in Pi: `qmu_search_content`, `qmu_get_article`) rather than assuming rules from memory:
-
-- **Planning (`/planning`, `/en/planning`)** — domain terminology, modeling-driven requirements, accessibility, and AI-accessible interfaces.
-- **Design (`/design`, `/en/design`)** — modeless and self-explanatory UI, modular-monolith-first and sacrificial architecture, auth procurement, defense in depth, data sovereignty, vendor neutrality, per-tenant databases, history structures, and REST-oriented APIs.
-- **Implementation (`/implementation`, `/en/implementation`)** — standard directory layout, language coding standards, anti-corruption structures, schema-first persistence, real-thing unit/E2E testing, and observability.
-- **Operation (`/operation`, `/en/operation`)** — CI/CD, safe delivery, incident investigation, and operational readiness.
-- **Design Patterns (`/design-patterns`, `/en/design-patterns`)** — reusable modeling and layout patterns.
-
-*(Articles under `/development` and `/safety` govern human working agreements and organizational ISMS controls; never treat plugin silence as proof of design or organizational compliance.)*
+This repository intentionally stores no copies or summaries of `qmu.co.jp` articles. Always discover and read relevant engineering policies and design patterns live through the `qmu` MCP server (`search_content`, `get_article` on `collection: "docs"`; in Pi: `qmu_search_content`, `qmu_get_article`) before making architectural, design, implementation, testing, or operational decisions.
 
 ## 2. Repository Knowledge & Worktree Discipline (`.workaholic/`)
 

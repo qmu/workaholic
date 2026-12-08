@@ -17,30 +17,35 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate plugin before release
+        run: node scripts/validate.mjs
+
       - name: Get current version
         id: version
         run: |
-          # Extract current version from marketplace.json
-          version=$(grep -o '"version": "[^"]*"' .claude-plugin/marketplace.json | head -1 | cut -d'"' -f4)
+          version=$(jq -r '.version' .claude-plugin/marketplace.json)
           echo "Version: $version"
-          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Get latest release version
         id: latest
-        run: |
-          # Get the latest release tag from GitHub
-          latest=$(gh release view --json tagName -q '.tagName' 2>/dev/null || echo "")
-          if [ -n "$latest" ]; then
-            # Remove 'v' prefix if present
-            latest_version="${latest#v}"
-            echo "Latest release: $latest_version"
-            echo "version=$latest_version" >> $GITHUB_OUTPUT
-          else
-            echo "No existing release found"
-            echo "version=" >> $GITHUB_OUTPUT
-          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          latest=$(gh release view --json tagName -q '.tagName' 2>/dev/null || echo "")
+          if [ -n "$latest" ]; then
+            latest_version="${latest#v}"
+            echo "Latest release: $latest_version"
+            echo "version=$latest_version" >> "$GITHUB_OUTPUT"
+          else
+            echo "No existing release found"
+            echo "version=" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Check if release needed
         id: check
@@ -51,57 +56,27 @@ jobs:
           node scripts/release-preflight.mjs "$current" "$latest"
 
           if [ -z "$latest" ]; then
-            echo "No existing release, will create first release"
-            echo "needed=true" >> $GITHUB_OUTPUT
+            echo "needed=true" >> "$GITHUB_OUTPUT"
           elif [ "$current" = "$latest" ]; then
-            echo "Version $current already released, skipping"
-            echo "needed=false" >> $GITHUB_OUTPUT
+            echo "needed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "New version detected: $current (latest: $latest)"
-            echo "needed=true" >> $GITHUB_OUTPUT
+            echo "needed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Extract release notes
-        id: notes
         if: steps.check.outputs.needed == 'true'
         run: |
-          # Determine release note file from the most recent merge commit's branch name
-          merge_msg=$(git log --merges -1 --format=%s 2>/dev/null || echo "")
-          branch_name=$(echo "$merge_msg" | sed -n 's|.*from [^/]*/\(.*\)|\1|p')
-
-          release_note=""
-          if [ -n "$branch_name" ]; then
-            candidate=".workaholic/release-notes/${branch_name}.md"
-            if [ -f "$candidate" ]; then
-              release_note="$candidate"
-            fi
-          fi
-
-          # Fallback: most recent release note by name (lexicographic = chronological for our naming)
-          if [ -z "$release_note" ]; then
-            release_note=$(ls -1 .workaholic/release-notes/*.md 2>/dev/null | grep -v README.md | sort -r | head -1)
-          fi
-
-          if [ -n "$release_note" ] && [ -f "$release_note" ]; then
-            echo "Using generated release notes from: $release_note"
-            cp "$release_note" /tmp/release_notes.txt
+          version_note=".workaholic/release-notes/v${{ steps.version.outputs.version }}.md"
+          if [ -f "$version_note" ]; then
+            cp "$version_note" /tmp/release_notes.txt
           else
-            # Fallback: extract from git log
-            echo "No generated release notes found, using git log"
             prev_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
-
             if [ -n "$prev_tag" ]; then
-              echo "Extracting changes since $prev_tag"
-              notes=$(git log --pretty=format:"- %s" "$prev_tag"..HEAD --no-merges | head -50)
+              git log --pretty=format:"- %s" "$prev_tag"..HEAD --no-merges | head -50 > /tmp/release_notes.txt
             else
-              echo "No previous tag found, using recent commits"
-              notes=$(git log --pretty=format:"- %s" -20 --no-merges)
+              git log --pretty=format:"- %s" -20 --no-merges > /tmp/release_notes.txt
             fi
-
-            echo "$notes" > /tmp/release_notes.txt
           fi
-
-          echo "Release notes:"
           cat /tmp/release_notes.txt
 
       - name: Create GitHub Release

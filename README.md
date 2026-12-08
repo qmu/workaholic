@@ -37,7 +37,7 @@ Antigravity loads [`plugin.json`](./plugins/workaholic/plugin.json), [`mcp_confi
 
 ### 4. OpenCode
 
-Add the plugin to your project or global `opencode.json` (`~/.config/opencode/opencode.json`). Its `config` hook automatically registers the unauthenticated remote `qmu` MCP server (`oauth: false`), the plugin's `skills/` directory, and `rules/AGENTS.md` as an always-on instruction:
+Add the plugin to your project or global `opencode.json` (`~/.config/opencode/opencode.json`). On OpenCode 2.x its `setup` registers the unauthenticated remote `qmu` MCP server (`oauth: false`) and the six skills; on OpenCode 1.x its `config` hook does the same and also adds `rules/AGENTS.md` as an always-on instruction:
 
 ```json
 {
@@ -48,7 +48,7 @@ Add the plugin to your project or global `opencode.json` (`~/.config/opencode/op
 }
 ```
 
-Alternatively, configure `mcp.qmu` directly as shown in [`opencode.json`](./opencode.json) and install the skills via `npx skills add qmu/workaholic`.
+Alternatively, copy the plugin-free OpenCode 2.x configuration in [`opencode.json`](./opencode.json) (`mcp.servers.qmu`, `skills`, and `instructions` for the always-on rules), adjusting the paths to your checkout.
 
 ### 5. Pi (`pi.dev`)
 

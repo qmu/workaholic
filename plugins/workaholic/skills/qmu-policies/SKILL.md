@@ -7,25 +7,16 @@ description: >-
   refactoring code, writing tests, or planning deployment and operations.
 ---
 
-# Live Policy Lookup via `qmu` MCP
+# Live Policy Lookup (`qmu-policies`)
 
-No `qmu.co.jp` articles or policy catalogs are stored in this plugin. Always query `https://mcp.qmu.co.jp/mcp` on demand so you apply the current canonical standards rather than stale assumptions.
+No qmu articles are stored in this plugin; always read the current canonical text.
 
-## Available Tools
-
-Tools appear under the `qmu` MCP server namespace (Claude Code, Codex, Antigravity, OpenCode) or as `qmu_*` tools via the bundled Pi extension:
-
-| Purpose | MCP Tool (`qmu` server) | Pi Extension Tool | Key Arguments |
+| Purpose | `qmu` MCP tool | Pi tool | Arguments |
 | :--- | :--- | :--- | :--- |
-| Search articles by keyword | `search_content` | `qmu_search_content` | `query` (string, EN or JA), `limit` (1–50, optional) |
-| Read an article or index page | `get_article` | `qmu_get_article` | `collection`: `"docs"`, `path`: article path from `search_content` (or `"/en"` / `"/"`) |
-| Inspect collection schema | `list_collections` | `qmu_list_collections` | `{}` |
+| Search | `search_content` | `qmu_search_content` | `query` (EN or JA), `limit` 1-50 |
+| Read | `get_article` | `qmu_get_article` | `collection: "docs"`, `path` |
+| Schema | `list_collections` | `qmu_list_collections` | `{}` |
 
-## Retrieval Workflow
-
-1. **Discover available standards**:
-   - Read the root index (`get_article` with `{"collection": "docs", "path": "/en"}` or `"/"`) when you need an overview of published series, or call `search_content` with keywords matching the task (e.g., directory structure, coding standards, unit tests, API design, UI design, CI/CD).
-2. **Read targeted articles**:
-   - Call `get_article` with `{"collection": "docs", "path": "<path>"}` for each relevant path returned by `search_content`.
-3. **Apply & cite**:
-   - Follow the retrieved articles' goals and practices in your plan and implementation, and record the consulted `path`s in `.workaholic/` tickets when using the `ticket` workflow.
+1. **Discover**: `search_content` with task keywords (directory structure, unit tests, API design, CI/CD), or read the index with `get_article` path `/en`.
+2. **Read**: `get_article` for each relevant path.
+3. **Apply and cite**: follow the articles in plan and code, and list the consulted paths under `## Applicable Policies` when writing a ticket.

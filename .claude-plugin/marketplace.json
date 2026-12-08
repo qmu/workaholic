@@ -1,7 +1,7 @@
 {
   "name": "workaholic",
-  "version": "2.0.0",
-  "description": "qmu engineering standards and repository-native development workflow plugin powered by https://mcp.qmu.co.jp/mcp",
+  "version": "2.1.0",
+  "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
   "owner": {
     "name": "qmu",
     "email": "a@qmu.jp"
@@ -10,7 +10,7 @@
     {
       "name": "workaholic",
       "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "author": {
         "name": "qmu",
         "email": "a@qmu.jp"
@@ -19,6 +19,7 @@
       "category": "development",
       "skills": [
         "./skills/qmu-policies",
+        "./skills/feedback",
         "./skills/ticket",
         "./skills/drive",
         "./skills/story",

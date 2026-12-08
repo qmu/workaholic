@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import * as nodeModule from "node:module";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REPO_ROOT = resolve(fileURLToPath(import.meta.url), "../..");
-const EXPECTED_PLUGIN_NAME = "workaholic";
-const EXPECTED_MCP_NAME = "qmu";
-const EXPECTED_MCP_URL = "https://mcp.qmu.co.jp/mcp";
-const EXPECTED_SKILLS = ["qmu-policies", "ticket", "drive", "story", "ship"];
+const SPEC = JSON.parse(readFileSync(join(REPO_ROOT, "plugin.spec.json"), "utf8"));
+const EXPECTED_MCP_NAME = SPEC.mcp.name;
+const EXPECTED_MCP_URL = SPEC.mcp.url;
+const EXPECTED_SKILLS = SPEC.skills;
+const SKILL_SIZE_LIMIT = 4096;
 
 let failures = 0;
 function fail(message) {
@@ -34,104 +36,15 @@ function readJson(relPath) {
   }
 }
 
-const claudeMkt = readJson(".claude-plugin/marketplace.json");
-const codexMkt = readJson(".agents/plugins/marketplace.json");
-const claudePlugin = readJson("plugins/workaholic/.claude-plugin/plugin.json");
-const codexPlugin = readJson("plugins/workaholic/.codex-plugin/plugin.json");
-const codexMcp = readJson("plugins/workaholic/.codex-plugin/mcp.json");
-const agyPlugin = readJson("plugins/workaholic/plugin.json");
-const agyMcp = readJson("plugins/workaholic/mcp_config.json");
+// Manifest projections: every harness manifest must match plugin.spec.json.
+const sync = spawnSync(process.execPath, [join(REPO_ROOT, "scripts/sync-manifests.mjs"), "--check"], {
+  encoding: "utf8",
+});
+if (sync.status !== 0) fail(`manifest drift:\n${sync.stderr}`);
+else console.log(sync.stdout.trim());
+
 const pkg = readJson("package.json");
-const opencodeCfg = readJson("opencode.json");
-
-if (
-  claudeMkt &&
-  codexMkt &&
-  claudePlugin &&
-  codexPlugin &&
-  codexMcp &&
-  agyPlugin &&
-  agyMcp &&
-  pkg &&
-  opencodeCfg
-) {
-  const version = claudeMkt.version;
-  if (!/^\d+\.\d+\.\d+$/.test(version ?? "")) {
-    fail(`.claude-plugin/marketplace.json: invalid semver '${version}'`);
-  }
-
-  // Version & plugin name alignment across all versioned manifests
-  const claudeEntry = (claudeMkt.plugins ?? []).find((p) => p.name === EXPECTED_PLUGIN_NAME);
-  if (!claudeEntry) {
-    fail(`.claude-plugin/marketplace.json: missing '${EXPECTED_PLUGIN_NAME}' plugin entry`);
-  } else {
-    if (claudeEntry.version !== version) {
-      fail(`.claude-plugin/marketplace.json: plugin version '${claudeEntry.version}' != root '${version}'`);
-    }
-    const expectedSkillPaths = EXPECTED_SKILLS.map((s) => `./skills/${s}`);
-    if (JSON.stringify(claudeEntry.skills) !== JSON.stringify(expectedSkillPaths)) {
-      fail(
-        `.claude-plugin/marketplace.json: skills ${JSON.stringify(claudeEntry.skills)} != ${JSON.stringify(expectedSkillPaths)}`,
-      );
-    }
-  }
-
-  for (const [label, manifest] of [
-    ["plugins/workaholic/.claude-plugin/plugin.json", claudePlugin],
-    ["plugins/workaholic/.codex-plugin/plugin.json", codexPlugin],
-    ["plugins/workaholic/plugin.json", agyPlugin],
-    ["package.json", pkg],
-  ]) {
-    if (manifest.name !== EXPECTED_PLUGIN_NAME) {
-      fail(`${label}: expected name '${EXPECTED_PLUGIN_NAME}', got '${manifest.name}'`);
-    }
-    if (manifest.version !== version) {
-      fail(`${label}: version '${manifest.version}' != '${version}'`);
-    }
-  }
-
-  const codexEntry = (codexMkt.plugins ?? []).find((p) => p.name === EXPECTED_PLUGIN_NAME);
-  if (!codexEntry || codexEntry.source?.path !== "./plugins/workaholic") {
-    fail(`.agents/plugins/marketplace.json: '${EXPECTED_PLUGIN_NAME}' must point to ./plugins/workaholic`);
-  }
-  if (
-    codexPlugin.mcpServers !== "./.codex-plugin/mcp.json" ||
-    codexPlugin.skills !== "./skills/"
-  ) {
-    fail(
-      `plugins/workaholic/.codex-plugin/plugin.json: must declare skills './skills/' and mcpServers './.codex-plugin/mcp.json'`,
-    );
-  }
-  if (!agyPlugin.logo || !existsSync(join(REPO_ROOT, "plugins/workaholic", agyPlugin.logo))) {
-    fail(`plugins/workaholic/plugin.json: logo '${agyPlugin.logo}' does not exist`);
-  }
-  ok(`All manifests aligned on ${EXPECTED_PLUGIN_NAME}@${version}`);
-
-  // MCP server definitions across Claude Code, Codex, Antigravity, and OpenCode
-  const claudeServer = claudePlugin.mcpServers?.[EXPECTED_MCP_NAME];
-  if (claudeServer?.type !== "streamable-http" || claudeServer?.url !== EXPECTED_MCP_URL) {
-    fail(
-      `plugins/workaholic/.claude-plugin/plugin.json: expected ${EXPECTED_MCP_NAME} streamable-http -> ${EXPECTED_MCP_URL}`,
-    );
-  }
-  const codexServer = codexMcp.mcpServers?.[EXPECTED_MCP_NAME];
-  if (codexServer?.type !== "streamable-http" || codexServer?.url !== EXPECTED_MCP_URL) {
-    fail(
-      `plugins/workaholic/.codex-plugin/mcp.json: expected ${EXPECTED_MCP_NAME} streamable-http -> ${EXPECTED_MCP_URL}`,
-    );
-  }
-  const agyServer = agyMcp.mcpServers?.[EXPECTED_MCP_NAME];
-  if (agyServer?.url !== EXPECTED_MCP_URL || Object.keys(agyServer).length !== 1) {
-    fail(
-      `plugins/workaholic/mcp_config.json: expected ${EXPECTED_MCP_NAME} with sole field url -> ${EXPECTED_MCP_URL}`,
-    );
-  }
-  const ocServer = opencodeCfg.mcp?.[EXPECTED_MCP_NAME];
-  if (ocServer?.type !== "remote" || ocServer?.url !== EXPECTED_MCP_URL || ocServer?.oauth !== false) {
-    fail(`opencode.json: expected ${EXPECTED_MCP_NAME} remote (${EXPECTED_MCP_URL}, oauth: false)`);
-  }
-  ok(`All MCP configs point '${EXPECTED_MCP_NAME}' to ${EXPECTED_MCP_URL} without auth`);
-
+if (pkg) {
   // OpenCode plugin runtime hook verification
   const opencodeModPath = join(REPO_ROOT, pkg.main ?? "");
   if (!existsSync(opencodeModPath)) {
@@ -154,6 +67,10 @@ if (
       const expectedSkillsDir = join(REPO_ROOT, "plugins/workaholic/skills");
       if (!testConfig.skills?.paths?.includes(expectedSkillsDir)) {
         fail(`OpenCode plugin hook did not inject skills directory '${expectedSkillsDir}'`);
+      }
+      const expectedRules = join(REPO_ROOT, "plugins/workaholic/rules/AGENTS.md");
+      if (!testConfig.instructions?.includes(expectedRules)) {
+        fail(`OpenCode plugin hook did not inject always-on rules '${expectedRules}'`);
       }
       ok("OpenCode plugin hook verified");
     }
@@ -271,6 +188,9 @@ if (
       if (!namePattern.test(skillMd)) {
         fail(`${skillName}/SKILL.md missing valid YAML frontmatter with name: ${skillName} and description`);
       }
+      if (Buffer.byteLength(skillMd) > SKILL_SIZE_LIMIT) {
+        fail(`${skillName}/SKILL.md exceeds ${SKILL_SIZE_LIMIT} bytes; move shared detail into references/`);
+      }
     }
   }
 
@@ -279,6 +199,24 @@ if (
     fail("plugins/workaholic/rules/AGENTS.md missing");
   } else if (statSync(rulePath).size > 24000) {
     fail("plugins/workaholic/rules/AGENTS.md exceeds Antigravity 24 KB rule limit");
+  }
+  const skillDirs = readdirSync(join(REPO_ROOT, "plugins/workaholic/skills"));
+  for (const dir of skillDirs) {
+    if (!EXPECTED_SKILLS.includes(dir)) fail(`skills/${dir} is not listed in plugin.spec.json skills`);
+  }
+
+  // Relative Markdown links inside the plugin must resolve (skills -> references).
+  const mdFiles = [
+    "plugins/workaholic/rules/AGENTS.md",
+    ...EXPECTED_SKILLS.map((s) => `plugins/workaholic/skills/${s}/SKILL.md`),
+    ...readdirSync(join(REPO_ROOT, "plugins/workaholic/references")).map((f) => `plugins/workaholic/references/${f}`),
+  ];
+  for (const rel of mdFiles) {
+    const full = join(REPO_ROOT, rel);
+    if (!existsSync(full)) continue;
+    for (const [, target] of readFileSync(full, "utf8").matchAll(/\]\((\.{1,2}\/[^)#\s]+)(?:#[^)]*)?\)/g)) {
+      if (!existsSync(resolve(dirname(full), target))) fail(`${rel}: broken link '${target}'`);
+    }
   }
   if (existsSync(join(REPO_ROOT, "outputs"))) {
     fail("outputs/ directory should not exist in the zero-build layout");

@@ -1,5 +1,6 @@
 import { Type } from "@sinclair/typebox";
 
+// QMU_MCP_URL and MCP_PROTOCOL_VERSION are stamped from plugin.spec.json by scripts/sync-manifests.mjs.
 const QMU_MCP_URL = "https://mcp.qmu.co.jp/mcp";
 const MCP_PROTOCOL_VERSION = "2025-11-25";
 

@@ -1,53 +1,5 @@
 .DS_Store
+node_modules/
+.worktrees/
 .claude/settings.local.json
-
-# Codex CLI local scratch (file or dir, depending on Codex version)
 .codex
-
-# /explain stages its printer-ready HTML here before the browser prints the PDF to the
-# developer's chosen directory. It is staged IN-REPO because guard-repo-confinement.sh
-# refuses every Write outside the repository; it is ignored because the report is a
-# throwaway render of an answer, not a repository artifact.
-.explain/
-
-# Python bytecode for the skills' python helpers. It is a build artifact of the .py
-# beside it, regenerated on every run — and a committed copy silently goes stale the
-# moment its source is edited, which is exactly what had happened to the routine
-# comparer's cache before it was removed.
-__pycache__/
-
-# /setup-routines and /workaholify stage the raw RemoteTrigger response here before
-# reading it back. It is staged IN-REPO because guard-repo-confinement.sh refuses every
-# Write outside the repository; it is ignored because it is a snapshot of an account, and
-# a committed snapshot of live routines goes stale silently — the exact failure the
-# "could not check" reporting exists to avoid.
-.routines/
-
-# VitePress site under docs/ — installed dependencies, build cache and build output
-# are regenerated from docs/package.json and never committed.
-docs/node_modules/
-docs/.vitepress/cache/
-docs/.vitepress/dist/
-
-# Developer-maintained leak denylist for release-scan (client names must never ship)
-.workaholic/leak-denylist
-
-# Proposal batch's runner-local processed-commit cursor (/propose; never shared state)
-.workaholic/proposal-cursor
-
-# The /moderate tick log. It is an OPERATIONAL LOG, not knowledge: since 2026-09-01 it is
-# off `main` and since 2026-09-03 it is committed NOWHERE AT ALL — the orphan log branch is
-# retired and stays retired (`moderate/scripts/persist-log.sh`'s header carries the record).
-# Measured before the move: ~50 commits a day, three per tick, the single largest author of
-# `main`'s history, none of them a change to the development target.
-#
-# It is ignored rather than merely untracked, and that is the enforcement: an ordinary
-# `git add -A` in a checkout that has just ticked cannot put the log back on `main` by
-# accident. `log-append.sh` still writes here and every reader still reads here; the log
-# simply stays in the checkout that wrote it. The tick's FEEDBACK RECORDS are knowledge and
-# take the other road — a `[Record]` pull request (`persist-log.sh --record`), never a
-# direct commit to the base.
-.workaholic/moderations/
-
-# The Codex loop supervisor's per-tick transcripts (scripts/codex-loop.sh)
-.codex-loop/

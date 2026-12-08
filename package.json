@@ -1,0 +1,30 @@
+{
+  "name": "workaholic",
+  "version": "2.0.0",
+  "description": "qmu engineering standards and repository-native development workflow plugin powered by https://mcp.qmu.co.jp/mcp.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://qmu.co.jp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qmu/workaholic.git"
+  },
+  "main": "./plugins/workaholic/opencode/index.mjs",
+  "exports": {
+    ".": "./plugins/workaholic/opencode/index.mjs"
+  },
+  "pi": {
+    "skills": [
+      "./plugins/workaholic/skills"
+    ],
+    "extensions": [
+      "./plugins/workaholic/pi/qmu-mcp.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@sinclair/typebox": "*"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}

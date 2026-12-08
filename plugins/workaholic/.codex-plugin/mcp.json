@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qmu": {
+      "type": "streamable-http",
+      "url": "https://mcp.qmu.co.jp/mcp"
+    }
+  }
+}

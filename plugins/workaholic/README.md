@@ -1,36 +1,13 @@
-# Core
+# workaholic plugin
 
-Shared commands and skills for cross-workflow operations. Provides context-aware commands and shared utilities used by other plugins.
+Single static plugin connecting coding agents (**Claude Code**, **OpenAI Codex**, **Antigravity**, **OpenCode**, **Pi**) to qmu's live engineering standards at `https://mcp.qmu.co.jp/mcp` without authentication, paired with lightweight `.workaholic/` change-history skills.
 
-## Commands
+## Contents
 
-| Command | Description |
-| ------- | ----------- |
-| `/story` | Context-aware branch story generation and PR creation (`/report` is a deprecated alias for it) |
-| `/ship` | Context-aware: merge PR, deploy, and verify |
-
-## Skills
-
-| Skill | Description |
-| ----- | ----------- |
-| branching | Context detection and branch pattern matching for unified commands |
-| runtime | Shared typed config, state, planning, and context contracts for agentic loops |
-| transport | Bound QFS, parent connector, and existing-token communication with durable outbox evidence |
-| ship | Ship workflow: PR merge, CLAUDE.md deploy, and production verify |
-
-## Installation
-
-Add to your Claude Code configuration:
-
-```json
-{
-  "plugins": ["core"]
-}
-```
-
-### Portable distribution verification
-
-The build follows nested script and reference dependencies, together with explicit entries in
-`scripts/build-plugins/skill-dependencies.json`. Portable consumer and legacy contract regressions
-run with `node --test scripts/tests/agentic-loop/*.test.mjs`; see
-[the contract map](../../docs/agentic-loop-contracts.md) and [the v1 migration and rollback guide](../../docs/agentic-loop-migration.md). Generated `outputs/` are rebuilt from source.
+- `.claude-plugin/plugin.json` — Claude Code manifest with inline Streamable HTTP `qmu` MCP server.
+- `.codex-plugin/plugin.json` & `.codex-plugin/mcp.json` — OpenAI Codex manifest and Streamable HTTP `qmu` MCP server.
+- `plugin.json`, `mcp_config.json`, `assets/logo.svg` — Antigravity manifest, remote `qmu` MCP server, and plugin icon.
+- `opencode/index.mjs` — OpenCode `config` hook registering remote `qmu` MCP (`oauth: false`) and `./skills`.
+- `pi/qmu-mcp.ts` — Pi TypeScript extension exposing `qmu_search_content`, `qmu_get_article`, and `qmu_list_collections` over HTTPS JSON-RPC.
+- `rules/AGENTS.md` — Always-on policy retrieval and `.workaholic/` worktree rule.
+- `skills/` — Portable Markdown skills: `qmu-policies`, `ticket`, `drive`, `story`, and `ship`.

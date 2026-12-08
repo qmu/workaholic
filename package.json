@@ -1,7 +1,7 @@
 {
   "name": "workaholic",
-  "version": "2.0.0",
-  "description": "qmu engineering standards and repository-native development workflow plugin powered by https://mcp.qmu.co.jp/mcp.",
+  "version": "2.1.0",
+  "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://qmu.co.jp",

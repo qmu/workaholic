@@ -1,4 +1,5 @@
 ---
+status: abandoned
 created_at: 2026-09-17T17:44:39+09:00
 author: a@qmu.jp
 assignees: []
@@ -95,3 +96,7 @@ perform the bounded root/reply/reaction through a route that carries those four 
 each performed operation's `proved` and the `round_trip` block in `proof.json`, then run
 `sh plugins/workaholic/skills/transport/scripts/verify-live-proof.sh --root . --evidence proof.json`
 and retire the incident set only on `closure_eligible: true`.
+
+## Result
+
+Abandoned on 2026-12-08 in work/v2-restructure. The unattended Slack loop this ticket repairs is no longer part of the workaholic plugin (v2.1 keeps loop orchestration out of the public plugin; see references/schema.md "Frozen v1 History"). Reopen it in the repository that hosts the routines, if they are still run.

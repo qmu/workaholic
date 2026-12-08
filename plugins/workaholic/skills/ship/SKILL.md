@@ -1,49 +1,16 @@
 ---
 name: ship
 description: >-
-  Prepare release delivery by drafting
-  .workaholic/release-notes/<version-or-branch>.md with a deployment and
-  verification plan, validating release readiness, and merging or tagging when
-  authorized without running uninstructed production deployments.
+  Prepare release delivery by drafting .workaholic/release-notes/<version-or-branch>.md
+  with a deployment and verification plan, checking release gates, and merging
+  or tagging when authorized, without running uninstructed production
+  deployments.
 ---
 
-# Release Note & Ship (`ship`)
+# Release (`ship`)
 
-Turn verified branch or `main` changes into an auditable release record under `.workaholic/release-notes/`, keeping merge/tag preparation separate from production deployment execution.
-
-## Workflow
-
-1. **Inspect release scope**:
-   - Identify the target branch or release version and inspect commits, `.workaholic/stories/`, and `.workaholic/tickets/archive/` since the previous release tag (or base branch).
-   - Check `.workaholic/deployments/` or repository deployment documentation (`README.md` / `AGENTS.md` / `.github/workflows/`) to identify affected delivery targets and how each target is verified.
-2. **Verify release gates**:
-   - Confirm local validation/tests and remote CI checks on the target head SHA are passing.
-   - Verify no secrets, credentials, or confidential identifiers appear in the diff. Never bypass a secret finding or failing check.
-   - If pushing a version release, confirm all versioned manifests are bumped consistently and pass repository validation.
-3. **Write `.workaholic/release-notes/<version-or-branch>.md`** in English:
-
-```markdown
----
-release: v2.0.0
-created_at: 2026-12-08T19:00:00Z
----
-
-# Release v2.0.0
-
-## Summary
-Concise overview of user- and developer-visible changes.
-
-## Notable Changes
-- Categorized highlights derived from stories and archived tickets.
-
-## Breaking & Operational Notes
-- Any migration requirements, compatibility notes, or configuration changes.
-
-## Deployment & Verification Plan
-- **Target**: How it deploys (e.g., on merge / tag / manual command) and the exact check required to confirm healthy delivery.
-```
-
-4. **Commit, merge/tag, and hand off deployment**:
-   - Commit the release note file.
-   - Merge the Pull Request (using a merge commit so branch history remains traceable) or create the release/tag only when authorized by the developer.
-   - **Do not trigger manual production deployments unprompted**: present the `## Deployment & Verification Plan` and run deployment commands only on explicit developer instruction, recording observed verification outcomes afterward.
+1. Read the **Release Note** and **Deployment Target** templates in [schema.md](../../references/schema.md) and [safety-gates.md](../../references/safety-gates.md).
+2. **Scope**: commits, `stories/`, and `tickets/archive/` since the previous tag; affected targets from `.workaholic/deployments/` (or repository docs and CI workflows when no catalog exists).
+3. **Gates**: local validation and remote CI green on the head SHA, secret scan clean, versioned manifests bumped consistently.
+4. **Write** `release-notes/<version-or-branch>.md` with a plan entry per affected target.
+5. **Hand off**: commit the note; merge (merge commit) or tag only when authorized. Present the deployment plan and run deployments only on explicit instruction, then record the observed confirmation.

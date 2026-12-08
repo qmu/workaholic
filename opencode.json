@@ -12,5 +12,8 @@
     "paths": [
       "./plugins/workaholic/skills"
     ]
-  }
+  },
+  "instructions": [
+    "./plugins/workaholic/rules/AGENTS.md"
+  ]
 }

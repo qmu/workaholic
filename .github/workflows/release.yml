@@ -28,7 +28,7 @@ jobs:
       - name: Get current version
         id: version
         run: |
-          version=$(jq -r '.version' .claude-plugin/marketplace.json)
+          version=$(jq -r '.version' plugin.spec.json)
           echo "Version: $version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 

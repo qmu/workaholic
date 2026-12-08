@@ -1,10 +1,18 @@
 {
   "name": "workaholic",
-  "description": "Structured development workflows and engineering standards: commands, skills, and hooks for cross-agent development",
-  "version": "1.0.396",
-  "dependencies": [],
+  "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
+  "version": "2.0.0",
   "author": {
-    "name": "tamurayoshiya",
+    "name": "qmu",
     "email": "a@qmu.jp"
+  },
+  "homepage": "https://qmu.co.jp",
+  "repository": "https://github.com/qmu/workaholic",
+  "license": "MIT",
+  "mcpServers": {
+    "qmu": {
+      "type": "streamable-http",
+      "url": "https://mcp.qmu.co.jp/mcp"
+    }
   }
 }

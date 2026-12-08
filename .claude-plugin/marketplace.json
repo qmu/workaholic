@@ -1,48 +1,28 @@
 {
   "name": "workaholic",
-  "version": "1.0.396",
-  "description": "Standard Claude Code Configuration in qmu",
+  "version": "2.0.0",
+  "description": "qmu engineering standards and repository-native development workflow plugin powered by https://mcp.qmu.co.jp/mcp",
   "owner": {
-    "name": "tamurayoshiya",
+    "name": "qmu",
     "email": "a@qmu.jp"
   },
   "plugins": [
     {
       "name": "workaholic",
-      "description": "Structured development workflows and engineering standards in one plugin: ticket/drive/commit/story/ship/mission commands, hooks, and the 設計 / 実装 / 運用 policy skills (design, implementation, operation) mirrored from qmu.co.jp.",
-      "version": "1.0.396",
+      "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
+      "version": "2.0.0",
       "author": {
-        "name": "tamurayoshiya",
+        "name": "qmu",
         "email": "a@qmu.jp"
       },
       "source": "./plugins/workaholic",
       "category": "development",
       "skills": [
-        "./skills/design",
-        "./skills/implementation",
-        "./skills/operation"
-      ]
-    },
-    {
-      "name": "workflows",
-      "description": "Portable cross-agent build of the ticket/drive/story/ship/catch/mission workflow skills (self-contained, generated). For Codex, OpenCode, and other agents; Claude Code users install the workaholic plugin instead.",
-      "version": "1.0.396",
-      "author": {
-        "name": "tamurayoshiya",
-        "email": "a@qmu.jp"
-      },
-      "source": "./outputs/workflows",
-      "strict": false,
-      "category": "development",
-      "skills": [
-        "./skills/create-ticket",
+        "./skills/qmu-policies",
+        "./skills/ticket",
         "./skills/drive",
         "./skills/story",
-        "./skills/ship",
-        "./skills/catch",
-        "./skills/mission",
-        "./skills/review-sections",
-        "./skills/write-release-note"
+        "./skills/ship"
       ]
     }
   ]

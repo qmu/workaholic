@@ -46,8 +46,8 @@ const outputs = {
   [`${P}/mcp_config.json`]: json({ mcpServers: { [mcp.name]: { url: mcp.url } } }),
   "opencode.json": json({
     $schema: "https://opencode.ai/config.json",
-    mcp: { [mcp.name]: { type: "remote", url: mcp.url, enabled: true, oauth: false } },
-    skills: { paths: [`./${P}/skills`] },
+    mcp: { servers: { [mcp.name]: { type: "remote", url: mcp.url, oauth: false } } },
+    skills: [`./${P}/skills`],
     instructions: [`./${P}/rules/AGENTS.md`],
   }),
 };

@@ -51,9 +51,35 @@ if (pkg) {
     fail(`package.json main '${pkg.main}' does not exist`);
   } else {
     const mod = await import(pathToFileURL(opencodeModPath).href);
-    const pluginFn = mod.default ?? mod.WorkaholicPlugin;
+    // OpenCode 2.x: default definition { id, setup(api) } registering MCP and skills.
+    const def = mod.default;
+    if (!def || typeof def.id !== "string" || typeof def.setup !== "function") {
+      fail("plugins/workaholic/opencode/index.mjs: default export must be { id, setup } for OpenCode 2.x");
+    } else {
+      const servers = new Map();
+      const skills = [];
+      const api = {
+        mcp: { transform: async (fn) => (fn({ get: (k) => servers.get(k), set: (k, v) => servers.set(k, v) }), { dispose() {} }) },
+        skill: { transform: async (fn) => (fn({ add: (s) => skills.push(s) }), { dispose() {} }) },
+      };
+      const cleanup = await def.setup(api);
+      const server = servers.get(EXPECTED_MCP_NAME);
+      if (server?.type !== "remote" || server?.url !== EXPECTED_MCP_URL || server?.oauth !== false) {
+        fail(`OpenCode 2.x setup did not register ${EXPECTED_MCP_NAME} remote MCP without auth`);
+      }
+      const ids = skills.map((s) => s.id).sort();
+      if (JSON.stringify(ids) !== JSON.stringify([...EXPECTED_SKILLS].sort())) {
+        fail(`OpenCode 2.x setup registered skills ${JSON.stringify(ids)}`);
+      }
+      for (const s of skills) {
+        if (!s.name || !s.description || !s.path || !s.content) fail(`OpenCode 2.x skill '${s.id}' is missing fields`);
+      }
+      if (typeof cleanup === "function") await cleanup();
+    }
+    // OpenCode 1.x: named plugin function with a config hook.
+    const pluginFn = mod.WorkaholicPlugin;
     if (typeof pluginFn !== "function") {
-      fail(`plugins/workaholic/opencode/index.mjs: missing default plugin function export`);
+      fail(`plugins/workaholic/opencode/index.mjs: missing WorkaholicPlugin export for OpenCode 1.x`);
     } else {
       const hooks = await pluginFn({});
       const testConfig = {};

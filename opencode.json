@@ -1,18 +1,17 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "qmu": {
-      "type": "remote",
-      "url": "https://mcp.qmu.co.jp/mcp",
-      "enabled": true,
-      "oauth": false
+    "servers": {
+      "qmu": {
+        "type": "remote",
+        "url": "https://mcp.qmu.co.jp/mcp",
+        "oauth": false
+      }
     }
   },
-  "skills": {
-    "paths": [
-      "./plugins/workaholic/skills"
-    ]
-  },
+  "skills": [
+    "./plugins/workaholic/skills"
+  ],
   "instructions": [
     "./plugins/workaholic/rules/AGENTS.md"
   ]

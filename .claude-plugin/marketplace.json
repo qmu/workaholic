@@ -1,6 +1,6 @@
 {
   "name": "workaholic",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
   "owner": {
     "name": "qmu",
@@ -10,7 +10,7 @@
     {
       "name": "workaholic",
       "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
-      "version": "2.1.1",
+      "version": "2.1.2",
       "author": {
         "name": "qmu",
         "email": "a@qmu.jp"

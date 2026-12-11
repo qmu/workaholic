@@ -22,12 +22,15 @@ What the agent does by the manual:
 
 Each install registers the `qmu` MCP server and the `workaholic` skill. Antigravity, OpenCode 1.x, and Claude Code also load [`rules/AGENTS.md`](./plugins/workaholic/rules/AGENTS.md), a three-line always-on pointer to the manual; the others rely on the skill's description. Pi reaches the policies through `qmu_search_content` and `qmu_get_article` in [`pi/qmu-mcp.ts`](./plugins/workaholic/pi/qmu-mcp.ts).
 
+The read-only documentation MCP servers of qmu's products (plgg, plggpress, plggstrap, plgg-flow, hrns) ship as an opt-in catalog, [`mcp-servers.json`](./plugins/workaholic/skills/workaholic/mcp-servers.json); none load by default, and the agent enables only the one a task needs.
+
 ## Repository Layout
 
 ```text
-plugin.spec.json                 # single source: metadata and MCP server
+plugin.spec.json                 # single source: metadata, MCP server, docs MCP catalog
 plugins/workaholic/
   skills/workaholic/SKILL.md     # the manual
+  skills/workaholic/mcp-servers.json  # [generated] opt-in qmu docs MCP catalog
   rules/AGENTS.md                # always-on pointer to the manual
   opencode/index.mjs             # OpenCode bridge
   pi/qmu-mcp.ts                  # Pi bridge to the qmu MCP server

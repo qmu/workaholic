@@ -1,6 +1,6 @@
 {
   "name": "workaholic",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
   "logo": "assets/logo.svg",
   "author": {

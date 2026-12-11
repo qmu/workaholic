@@ -1,15 +1,32 @@
 {
   "name": "workaholic",
   "displayName": "Workaholic",
-  "version": "2.1.1",
-  "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
-  "shortDescription": "qmu engineering policies via MCP and repository-native workflows",
-  "author": { "name": "qmu", "email": "a@qmu.jp", "url": "https://qmu.co.jp" },
+  "version": "3.0.0",
+  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://mcp.qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
+  "shortDescription": "An agent's work manual with live qmu engineering policies",
+  "author": {
+    "name": "qmu",
+    "email": "a@qmu.jp",
+    "url": "https://qmu.co.jp"
+  },
   "license": "MIT",
   "homepage": "https://qmu.co.jp",
   "repository": "https://github.com/qmu/workaholic",
-  "keywords": ["qmu", "mcp", "standards", "policy", "workflow", "worktree"],
+  "keywords": [
+    "qmu",
+    "mcp",
+    "manual",
+    "policy",
+    "workflow",
+    "worktree"
+  ],
   "logo": "assets/logo.svg",
-  "mcp": { "name": "qmu", "url": "https://mcp.qmu.co.jp/mcp", "protocolVersion": "2025-11-25" },
-  "skills": ["qmu-policies", "feedback", "ticket", "drive", "story", "ship"]
+  "mcp": {
+    "name": "qmu",
+    "url": "https://mcp.qmu.co.jp/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  "skills": [
+    "workaholic"
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "workaholic",
-  "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
-  "version": "2.1.1",
+  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://mcp.qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
+  "version": "3.0.0",
   "author": {
     "name": "qmu",
     "email": "a@qmu.jp"
@@ -14,5 +14,17 @@
       "type": "streamable-http",
       "url": "https://mcp.qmu.co.jp/mcp"
     }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/AGENTS.md\""
+          }
+        ]
+      }
+    ]
   }
 }

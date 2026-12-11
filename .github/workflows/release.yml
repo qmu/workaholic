@@ -66,16 +66,11 @@ jobs:
       - name: Extract release notes
         if: steps.check.outputs.needed == 'true'
         run: |
-          version_note=".workaholic/release-notes/v${{ steps.version.outputs.version }}.md"
-          if [ -f "$version_note" ]; then
-            cp "$version_note" /tmp/release_notes.txt
+          prev_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          if [ -n "$prev_tag" ]; then
+            git log --pretty=format:"- %s" "$prev_tag"..HEAD --no-merges | head -50 > /tmp/release_notes.txt
           else
-            prev_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
-            if [ -n "$prev_tag" ]; then
-              git log --pretty=format:"- %s" "$prev_tag"..HEAD --no-merges | head -50 > /tmp/release_notes.txt
-            else
-              git log --pretty=format:"- %s" -20 --no-merges > /tmp/release_notes.txt
-            fi
+            git log --pretty=format:"- %s" -20 --no-merges > /tmp/release_notes.txt
           fi
           cat /tmp/release_notes.txt
 

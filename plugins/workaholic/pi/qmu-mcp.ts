@@ -154,15 +154,4 @@ export default function registerQmuMcpExtension(pi: {
       );
     },
   });
-
-  pi.registerTool({
-    name: "qmu_list_collections",
-    label: "qmu List Collections",
-    description:
-      "List available content collections and article schemas on https://mcp.qmu.co.jp/mcp. Use it to see which collections exist and which fields an article carries; looking up a policy needs only qmu_search_content and qmu_get_article.",
-    parameters: Type.Object({}),
-    async execute(_toolCallId, _params, signal) {
-      return callQmuMcpTool("list_collections", {}, signal);
-    },
-  });
 }

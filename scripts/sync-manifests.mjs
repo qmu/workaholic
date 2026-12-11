@@ -32,6 +32,10 @@ const outputs = {
   [`${P}/.claude-plugin/plugin.json`]: json({
     name, description, version, author, homepage, repository, license,
     mcpServers: { [mcp.name]: { type: "streamable-http", url: mcp.url } },
+    // Claude Code has no always-on rules field; print the pointer rule at session start.
+    hooks: {
+      SessionStart: [{ hooks: [{ type: "command", command: 'cat "${CLAUDE_PLUGIN_ROOT}/rules/AGENTS.md"' }] }],
+    },
   }),
   [`${P}/.codex-plugin/plugin.json`]: json({
     name, version, description, author, repository, license, keywords,

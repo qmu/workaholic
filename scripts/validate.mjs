@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import * as nodeModule from "node:module";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const REPO_ROOT = resolve(fileURLToPath(import.meta.url), "../..");
@@ -126,7 +126,6 @@ if (pkg) {
       EXPECTED_MCP_URL,
       "qmu_search_content",
       "qmu_get_article",
-      "qmu_list_collections",
       "MCP-Protocol-Version",
     ]) {
       if (!piSrc.includes(requiredToken)) {
@@ -157,7 +156,7 @@ if (pkg) {
         },
       });
 
-      for (const expectedTool of ["qmu_search_content", "qmu_get_article", "qmu_list_collections"]) {
+      for (const expectedTool of ["qmu_search_content", "qmu_get_article"]) {
         if (!registeredTools.has(expectedTool)) {
           fail(`Pi extension did not register '${expectedTool}' at runtime`);
         }
@@ -215,7 +214,7 @@ if (pkg) {
         fail(`${skillName}/SKILL.md missing valid YAML frontmatter with name: ${skillName} and description`);
       }
       if (Buffer.byteLength(skillMd) > SKILL_SIZE_LIMIT) {
-        fail(`${skillName}/SKILL.md exceeds ${SKILL_SIZE_LIMIT} bytes; move shared detail into references/`);
+        fail(`${skillName}/SKILL.md exceeds ${SKILL_SIZE_LIMIT} bytes`);
       }
     }
   }
@@ -231,18 +230,10 @@ if (pkg) {
     if (!EXPECTED_SKILLS.includes(dir)) fail(`skills/${dir} is not listed in plugin.spec.json skills`);
   }
 
-  // Relative Markdown links inside the plugin must resolve (skills -> references).
-  const mdFiles = [
-    "plugins/workaholic/rules/AGENTS.md",
-    ...EXPECTED_SKILLS.map((s) => `plugins/workaholic/skills/${s}/SKILL.md`),
-    ...readdirSync(join(REPO_ROOT, "plugins/workaholic/references")).map((f) => `plugins/workaholic/references/${f}`),
-  ];
-  for (const rel of mdFiles) {
-    const full = join(REPO_ROOT, rel);
-    if (!existsSync(full)) continue;
-    for (const [, target] of readFileSync(full, "utf8").matchAll(/\]\((\.{1,2}\/[^)#\s]+)(?:#[^)]*)?\)/g)) {
-      if (!existsSync(resolve(dirname(full), target))) fail(`${rel}: broken link '${target}'`);
-    }
+  // Claude Code has no always-on rules field; its manifest prints the pointer rule at session start.
+  const claudeHooks = readJson("plugins/workaholic/.claude-plugin/plugin.json")?.hooks;
+  if (!JSON.stringify(claudeHooks?.SessionStart ?? "").includes("rules/AGENTS.md")) {
+    fail("Claude Code manifest: SessionStart hook must print rules/AGENTS.md");
   }
   if (existsSync(join(REPO_ROOT, "outputs"))) {
     fail("outputs/ directory should not exist in the zero-build layout");

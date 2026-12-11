@@ -3,3 +3,7 @@ node_modules/
 .worktrees/
 .claude/settings.local.json
 .codex
+site/node_modules/
+site/dist/
+site/.vitepress/
+site/.wrangler/

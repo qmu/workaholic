@@ -1,6 +1,6 @@
 # Workaholic
 
-**Workaholic** is [qmu](https://qmu.co.jp)'s work manual for coding agents. Install it once in **Claude Code**, **OpenAI Codex**, **Antigravity**, **OpenCode**, or **Pi**, then just ask for what you want in plain language. There is nothing to invoke: the agent reads [the manual](./plugins/workaholic/skills/workaholic/SKILL.md) and handles the process itself.
+**Workaholic** is [qmu](https://qmu.co.jp)'s work manual for coding agents. Install it once in **Claude Code**, **OpenAI Codex**, **Antigravity**, **OpenCode**, or **Pi**, then just ask for what you want in plain language. There is nothing to invoke: the agent reads [the manual](./plugins/workaholic/skills/workaholic/SKILL.md) and handles the process itself. Documentation: <https://workaholic.qmu.co.jp> (日本語 / English).
 
 What the agent does by the manual:
 
@@ -32,6 +32,7 @@ plugins/workaholic/
   opencode/index.mjs             # OpenCode bridge
   pi/qmu-mcp.ts                  # Pi bridge to the qmu MCP server
   *.json, .claude-plugin/, .codex-plugin/   # [generated] harness manifests
+site/                            # documentation site (plggpress) served at workaholic.qmu.co.jp
 scripts/
   sync-manifests.mjs             # projects plugin.spec.json (--check reports drift)
   validate.mjs                   # hermetic validation of every harness

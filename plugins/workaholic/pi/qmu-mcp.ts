@@ -103,7 +103,7 @@ export default function registerQmuMcpExtension(pi: {
     name: "qmu_search_content",
     label: "qmu Search Content",
     description:
-      "Search published qmu engineering policies, design patterns, and articles via https://mcp.qmu.co.jp/mcp.",
+      "Search published qmu engineering policies, design patterns, and articles by keyword via https://mcp.qmu.co.jp/mcp. Use it to discover which articles apply to a task, then pass a result's path to qmu_get_article to read the article.",
     parameters: Type.Object({
       query: Type.String({
         minLength: 1,
@@ -140,7 +140,7 @@ export default function registerQmuMcpExtension(pi: {
         minLength: 1,
         maxLength: 1024,
         description:
-          "Article path returned by search_content, such as '/design', '/implementation/test', or '/en/implementation/directory-structure'.",
+          "Article path returned by qmu_search_content, such as '/design', '/implementation/test', or '/en/implementation/directory-structure'.",
       }),
     }),
     async execute(_toolCallId, params, signal) {
@@ -159,7 +159,7 @@ export default function registerQmuMcpExtension(pi: {
     name: "qmu_list_collections",
     label: "qmu List Collections",
     description:
-      "List available content collections and article schemas on https://mcp.qmu.co.jp/mcp.",
+      "List available content collections and article schemas on https://mcp.qmu.co.jp/mcp. Use it to see which collections exist and which fields an article carries; looking up a policy needs only qmu_search_content and qmu_get_article.",
     parameters: Type.Object({}),
     async execute(_toolCallId, _params, signal) {
       return callQmuMcpTool("list_collections", {}, signal);

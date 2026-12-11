@@ -1,7 +1,7 @@
 {
   "name": "workaholic",
-  "version": "2.1.1",
-  "description": "Connects coding agents to live qmu engineering policies via https://mcp.qmu.co.jp/mcp without authentication and provides lightweight .workaholic/ change-history workflows.",
+  "version": "3.0.0",
+  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://mcp.qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
   "type": "module",
   "license": "MIT",
   "homepage": "https://qmu.co.jp",

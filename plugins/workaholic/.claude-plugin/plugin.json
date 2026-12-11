@@ -1,6 +1,6 @@
 {
   "name": "workaholic",
-  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://mcp.qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
+  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
   "version": "3.0.0",
   "author": {
     "name": "qmu",
@@ -12,7 +12,7 @@
   "mcpServers": {
     "qmu": {
       "type": "streamable-http",
-      "url": "https://mcp.qmu.co.jp/mcp"
+      "url": "https://qmu.co.jp/mcp"
     }
   },
   "hooks": {

@@ -1,24 +1,25 @@
 # workaholic
 
-workaholic is [qmu](https://qmu.co.jp)'s work manual for coding agents on Claude Code, OpenAI Codex, Antigravity, OpenCode, and Pi. You install it once, and from then on you only describe what you want in plain language; there are no commands or skills to invoke. The agent reads the manual and runs the development process itself—checking live engineering policies, isolating edits in a git worktree, running verification checks, recording decisions, and asking you before merging or deploying.
+workaholic is [qmu](https://qmu.co.jp)'s work manual for coding agents. Install it once in Claude Code, OpenAI Codex, Antigravity, OpenCode, or Pi, then state what you want in plain words.
 
-## What changes when you install it
+There are no commands or skill names to invoke. The agent reads the manual and runs the development process itself: reading the repository before asking questions, consulting qmu's engineering policies live, working in an isolated git worktree, verifying changes by running checks, recording decisions, and asking before merging or deploying.
 
-Without a manual, either you drive every step—branches, test runs, pull request descriptions, release checks—or the agent improvises a different workflow each session. With workaholic installed, you state the outcome and the agent scales the process to match the request:
+## Get started
 
-- **"How does webhook signature verification work in this service?"** — Questions and read-only tasks need no workflow. The agent reads the repository and answers directly without creating a branch or record.
-- **"Fix the typo in the login error message."** — A small, self-explanatory edit gets a worktree, a check run, and a clean commit with no extra record, followed by a single prompt asking whether to merge or open a pull request.
-- **"Retry failed webhook deliveries with exponential backoff."** — The agent reads the codebase first and asks any open scope or contract questions together before starting. It consults live policies from `https://qmu.co.jp/mcp`, works in `.worktrees/<slug>`, keeps a change record under `.workaholic/changes/`, runs the project's checks, verifies that no commit holds a secret, and asks once before merging and again before deploying.
+Read [What is workaholic?](/guide/overview) to see how it fits into your workflow, then follow [Installation](/guide/install) once for your coding agent. [Your first request](/guide/first-request) walks through one complete change from initial prompt to deployment, showing both the conversation and what appears in your repository.
 
-The agent never pushes, merges, tags a release, or deploys without your explicit yes.
+You do not need to create `.workaholic/` by hand. The agent creates change records automatically whenever a task needs one. Source code and issue tracking are available on [GitHub](https://github.com/qmu/workaholic) under the MIT license.
 
-## Find what you need
+## Find a guide
 
-| What you want to know | Page |
+| Task | Where to start |
 | --- | --- |
-| How to install workaholic in your agent harness | [Installation](/guide/install) |
-| What the agent does step by step in your repository | [How the agent works](/guide/how-it-works) |
-| When the agent asks you and what requires your approval | [Merge and deploy check-ins](/guide/check-ins) |
-| How change records, deployment notes, and scan exemptions work | [Records](/guide/records) |
+| Decide whether to adopt workaholic | [What is workaholic?](/guide/overview) |
+| Install and run a first task | [Installation](/guide/install) and [Your first request](/guide/first-request) |
+| Ask questions, fix bugs, or ship features | [Phrasing requests](/usage/requests) and [Questions and scope](/usage/clarifications) |
+| Respond to merge and deploy prompts | [The merge check-in](/usage/merge-check-in) and [Release and deploy check-ins](/usage/deploy-check-in) |
+| Understand `.worktrees/` and change records | [Worktrees and branches](/repository/worktrees) and [Change records and pull requests](/repository/change-records) |
+| Set up a repository for your team | [Documenting deployments](/team/deployments), [Secret checks and exemptions](/team/secrets-and-scan-allow), and [qmu engineering policies](/team/policies) |
+| Check approval boundaries or fix an issue | [What always needs your yes](/help/approval-reference), [Troubleshooting](/help/troubleshooting), and [Frequently asked questions](/help/faq) |
 
 This site is published with [plggpress](https://plggpress.qmu.co.jp/).

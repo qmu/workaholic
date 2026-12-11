@@ -29,12 +29,43 @@ export default {
   nav: [],
   sidebar: [
     {
-      text: label("ガイド", "Guide"),
+      text: label("はじめに", "Getting started"),
       items: [
+        page("/guide/overview", "workaholic とは", "What is workaholic?"),
         page("/guide/install", "導入", "Installation"),
-        page("/guide/how-it-works", "エージェントの働き方", "How the agent works"),
-        page("/guide/check-ins", "マージとデプロイの確認", "Merge and deploy check-ins"),
-        page("/guide/records", "記録", "Records"),
+        page("/guide/first-request", "最初の依頼", "Your first request"),
+      ],
+    },
+    {
+      text: label("日常の使い方", "Daily use"),
+      items: [
+        page("/usage/requests", "依頼の出し方と作業の粒度", "Phrasing requests"),
+        page("/usage/clarifications", "作業前の質問と範囲の確認", "Questions and scope"),
+        page("/usage/merge-check-in", "マージの確認", "The merge check-in"),
+        page("/usage/deploy-check-in", "リリースとデプロイの確認", "Release and deploy check-ins"),
+      ],
+    },
+    {
+      text: label("リポジトリの中身", "In your repository"),
+      items: [
+        page("/repository/worktrees", "worktree とブランチ", "Worktrees and branches"),
+        page("/repository/change-records", "変更記録とプルリクエスト", "Change records and pull requests"),
+      ],
+    },
+    {
+      text: label("チームの準備", "Team setup"),
+      items: [
+        page("/team/deployments", "デプロイ手順を書く", "Documenting deployments"),
+        page("/team/secrets-and-scan-allow", "秘密情報の検査と除外設定", "Secret checks and exemptions"),
+        page("/team/policies", "qmu のエンジニアリング・ポリシー", "qmu engineering policies"),
+      ],
+    },
+    {
+      text: label("困ったときと一覧", "Help and reference"),
+      items: [
+        page("/help/approval-reference", "必ず確認を求める操作", "What always needs your yes"),
+        page("/help/troubleshooting", "トラブルシューティング", "Troubleshooting"),
+        page("/help/faq", "よくある質問", "Frequently asked questions"),
       ],
     },
   ],

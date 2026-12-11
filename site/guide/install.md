@@ -11,6 +11,20 @@ workaholic を使うには、Git と、対応するコーディングエージ�
 
 Antigravity、OpenCode 1.x、Claude Code では、コードを変更・出荷する依頼の前にマニュアルを読むよう伝える 3 行の常時ルールもあわせて読み込まれます。OpenAI Codex、OpenCode 2.x、Pi はスキルの説明文を手がかりにマニュアルを読み込みます。Pi では MCP サーバーへの接続を同梱のブリッジ拡張が受け持ち、`qmu_search_content` と `qmu_get_article` の二つのツールを登録します。
 
+### 必要なときだけ使う製品ドキュメントの MCP サーバー
+
+qmu の各製品のドキュメントサイトも、認証不要・読み取り専用の MCP サーバーを `/mcp` で公開しています。これらは一覧ファイル（スキル内の `mcp-servers.json`）として同梱されますが、既定では登録されません。作業で該当製品の資料が必要になったとき、エージェントがそのサーバーだけを有効にするか、HTTP で直接呼び出します。
+
+| 名前 | URL |
+| --- | --- |
+| `plgg` | `https://plgg.qmu.co.jp/mcp` |
+| `plggpress` | `https://plggpress.qmu.co.jp/mcp` |
+| `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
+| `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
+| `hrns` | `https://hrns.qmu.co.jp/mcp` |
+
+手動で有効にする場合は、たとえば Claude Code で `claude mcp add --transport http plgg https://plgg.qmu.co.jp/mcp` を実行します。
+
 ## エージェント別の導入手順
 
 お使いのエージェントの節だけを実行してください。リポジトリごとに導入し直す必要はありません。

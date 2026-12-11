@@ -11,6 +11,20 @@ Installing workaholic adds two things to your coding agent:
 
 Antigravity, OpenCode 1.x, and Claude Code also load a three-line always-on note instructing the agent to read the manual before changing or shipping code. OpenAI Codex, OpenCode 2.x, and Pi rely on the skill description to load the manual when needed. On Pi, a bundled TypeScript bridge exposes the policy server as `qmu_search_content` and `qmu_get_article`.
 
+### Product documentation MCP servers, on demand
+
+Each qmu product documentation site also serves a public, read-only MCP server at `/mcp`. workaholic ships them as a catalog (`mcp-servers.json` inside the skill) but registers none by default: when a task needs a product's documentation, the agent enables only that server or calls it over HTTP.
+
+| Name | URL |
+| --- | --- |
+| `plgg` | `https://plgg.qmu.co.jp/mcp` |
+| `plggpress` | `https://plggpress.qmu.co.jp/mcp` |
+| `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
+| `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
+| `hrns` | `https://hrns.qmu.co.jp/mcp` |
+
+To enable one yourself in Claude Code, run for example `claude mcp add --transport http plgg https://plgg.qmu.co.jp/mcp`.
+
 ## Install in your agent
 
 Follow the section for your coding agent. You install workaholic once per agent, not once per repository.

@@ -3,6 +3,7 @@
 // wrangler creates and owns the DNS record.
 {
   "name": "workaholic-site",
+  "account_id": "71b971190c5a744789cd49f08ab9ff73",
   "compatibility_date": "2026-08-01",
   "workers_dev": false,
   "routes": [

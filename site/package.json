@@ -11,7 +11,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "plggpress": "^0.2.18"
+    "plggpress": "^0.2.19"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

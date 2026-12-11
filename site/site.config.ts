@@ -9,7 +9,7 @@ const qmuSites = [
   "https://qmu.co.jp",
   "https://plgg.qmu.co.jp",
   "https://plggpress.qmu.co.jp",
-  "https://plggmatic.qmu.co.jp",
+  "https://plggstrap.qmu.co.jp",
   "https://plgg-flow.qmu.co.jp",
   "https://hrns.qmu.co.jp",
   "https://research.qmu.co.jp",

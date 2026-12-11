@@ -17,11 +17,11 @@ const qmuSites = [
 ].filter((site) => site !== self);
 
 export default {
-  title: "Workaholic",
+  title: "workaholic",
   copyright: "qmu co.,Inc.",
   description: label(
-    "コーディングエージェントの勤務マニュアル Workaholic の使い方",
-    "User guide to Workaholic, a work manual for coding agents",
+    "コーディングエージェントの勤務マニュアル workaholic の使い方",
+    "User guide to workaholic, a work manual for coding agents",
   ),
   base: english ? "/en/" : "/",
   srcExclude: english ? [] : ["/en", "/en/**"],

@@ -1,6 +1,6 @@
 # Records
 
-Workaholic keeps repository state inside `.workaholic/` as plain files committed alongside your code. There is one change-record format and two optional files a team can maintain.
+workaholic keeps repository state inside `.workaholic/` as plain files committed alongside your code. There is one change-record format and two optional files a team can maintain.
 
 ## Change records
 
@@ -42,7 +42,7 @@ The agent closes a record by updating `status` to `done` or `dropped`, never by 
 
 Describes how the repository ships releases or deployments—target, trigger, confirmation check, and rollback. After a merge, the agent reads `.workaholic/deployments.md` first (falling back to CI workflows and docs) to prepare the deploy check-in and to tell whether pushing or merging into the base branch deploys automatically.
 
-For example, Workaholic's own `.workaholic/deployments.md` looks like this:
+For example, workaholic's own `.workaholic/deployments.md` looks like this:
 
 ```markdown
 # Deployments

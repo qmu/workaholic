@@ -1,4 +1,4 @@
-// Serves the plggpress build (dist/) of the Workaholic documentation as static
+// Serves the plggpress build (dist/) of the workaholic documentation as static
 // assets at workaholic.qmu.co.jp. The hostname is a Worker custom domain, so
 // wrangler creates and owns the DNS record.
 {

@@ -1,6 +1,6 @@
 # Installation
 
-Install Workaholic once in the agent harness you use. After installation, you do not need per-repository setup or special commands to start using it.
+Install workaholic once in the agent harness you use. After installation, you do not need per-repository setup or special commands to start using it.
 
 ## Install by harness
 
@@ -47,7 +47,7 @@ Every installation registers two components in your harness:
 - **The `qmu` MCP server** (`https://qmu.co.jp/mcp`): gives the agent live, unauthenticated read access to qmu's engineering policies so no policy copies are cached or committed. On Pi, the bundled `pi/qmu-mcp.ts` extension exposes the same server through the `qmu_search_content` and `qmu_get_article` tools.
 - **The `workaholic` skill**: a single self-contained Markdown file (`SKILL.md`) that holds the entire work manual.
 
-Because harnesses load skills on demand, Workaholic also includes `rules/AGENTS.md`, a three-line always-on rule telling the agent to read the `workaholic` skill before acting on any request that changes or ships code. **Antigravity**, **OpenCode 1.x**, and **Claude Code** load this pointer automatically. **OpenAI Codex**, **OpenCode 2.x**, and **Pi** rely on the `workaholic` skill's description, which matches requests to build features, fix bugs, refactor, write tests, commit, handle pull requests, release, or deploy.
+Because harnesses load skills on demand, workaholic also includes `rules/AGENTS.md`, a three-line always-on rule telling the agent to read the `workaholic` skill before acting on any request that changes or ships code. **Antigravity**, **OpenCode 1.x**, and **Claude Code** load this pointer automatically. **OpenAI Codex**, **OpenCode 2.x**, and **Pi** rely on the `workaholic` skill's description, which matches requests to build features, fix bugs, refactor, write tests, commit, handle pull requests, release, or deploy.
 
 ## Confirm it works
 

@@ -1,6 +1,6 @@
 # 導入
 
-普段使っているエージェントのハーネスに Workaholic を一度導入します。導入後にリポジトリごとの初期設定や専用コマンドの呼び出しは必要ありません。
+普段使っているエージェントのハーネスに workaholic を一度導入します。導入後にリポジトリごとの初期設定や専用コマンドの呼び出しは必要ありません。
 
 ## ハーネス別の導入手順
 
@@ -47,7 +47,7 @@ pi install git:github.com/qmu/workaholic
 - **`qmu` MCP サーバー**（`https://qmu.co.jp/mcp`）: qmu の技術方針を認証なしでその都度取得するための接続先です。方針のコピーをローカルにキャッシュしたりコミットしたりしません。Pi では同梱の `pi/qmu-mcp.ts` が `qmu_search_content` と `qmu_get_article` の 2 ツールとしてこのサーバーに接続します。
 - **`workaholic` スキル**: 勤務マニュアル全文を収めた単一の Markdown ファイル（`SKILL.md`）です。
 
-スキルは必要になった時点で読み込まれる仕組みのため、Workaholic にはマニュアルへの常時ポインタである 3 行のルール `rules/AGENTS.md` も含まれています。コードを変更・出荷する依頼を受ける前に `workaholic` スキルを読むよう指示するもので、**Antigravity**、**OpenCode 1.x**、**Claude Code** はこのルールを自動で読み込みます。**OpenAI Codex**、**OpenCode 2.x**、**Pi** は、機能追加・不具合修正・リファクタリング・テスト作成・コミット・PR・リリース・デプロイを列挙した `workaholic` スキルの説明文（`description`）を手がかりにマニュアルを読み込みます。
+スキルは必要になった時点で読み込まれる仕組みのため、workaholic にはマニュアルへの常時ポインタである 3 行のルール `rules/AGENTS.md` も含まれています。コードを変更・出荷する依頼を受ける前に `workaholic` スキルを読むよう指示するもので、**Antigravity**、**OpenCode 1.x**、**Claude Code** はこのルールを自動で読み込みます。**OpenAI Codex**、**OpenCode 2.x**、**Pi** は、機能追加・不具合修正・リファクタリング・テスト作成・コミット・PR・リリース・デプロイを列挙した `workaholic` スキルの説明文（`description`）を手がかりにマニュアルを読み込みます。
 
 ## 動作の確認
 

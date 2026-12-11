@@ -1,0 +1,19 @@
+{
+  "name": "workaholic-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "SITE_LOCALE=ja plggpress dev --config site.config.ts --contentDir .",
+    "build": "npm run build:ja && npm run build:en",
+    "build:ja": "SITE_LOCALE=ja plggpress build --config site.config.ts --contentDir . --outDir dist",
+    "build:en": "SITE_LOCALE=en plggpress build --config site.config.ts --contentDir en --outDir dist/en",
+    "preview": "python3 -m http.server --directory dist",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "plggpress": "^0.2.18"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

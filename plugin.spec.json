@@ -2,7 +2,7 @@
   "name": "workaholic",
   "displayName": "Workaholic",
   "version": "3.0.0",
-  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://mcp.qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
+  "description": "The agent's work manual: how a coding agent turns plain-language requests into verified, recorded, shipped work under live qmu engineering policies (https://qmu.co.jp/mcp), asking the human for merge and deploy decisions.",
   "shortDescription": "An agent's work manual with live qmu engineering policies",
   "author": {
     "name": "qmu",
@@ -23,7 +23,7 @@
   "logo": "assets/logo.svg",
   "mcp": {
     "name": "qmu",
-    "url": "https://mcp.qmu.co.jp/mcp",
+    "url": "https://qmu.co.jp/mcp",
     "protocolVersion": "2025-11-25"
   },
   "skills": [

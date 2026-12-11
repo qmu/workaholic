@@ -5,7 +5,7 @@
 What the agent does by the manual:
 
 - **Listens**: reads the repository first and asks only what it cannot find out.
-- **Applies standards**: reads qmu's engineering policies live from [`https://mcp.qmu.co.jp/mcp`](https://mcp.qmu.co.jp/mcp) (no authentication, nothing cached).
+- **Applies standards**: reads qmu's engineering policies live from [`https://qmu.co.jp/mcp`](https://qmu.co.jp/mcp) (no authentication, nothing cached).
 - **Works safely**: an isolated `git worktree`, reviewable commits, checks it actually ran.
 - **Keeps a record**: a Markdown file under `.workaholic/changes/` for each change a commit message cannot explain, reused as the pull request body.
 - **Checks in**: asks you "merge now?" and "deploy now?" when the evidence is ready, and never pushes, merges, releases, or deploys without your yes.

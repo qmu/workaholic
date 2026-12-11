@@ -1,7 +1,7 @@
 import { Type } from "@sinclair/typebox";
 
 // QMU_MCP_URL and MCP_PROTOCOL_VERSION are stamped from plugin.spec.json by scripts/sync-manifests.mjs.
-const QMU_MCP_URL = "https://mcp.qmu.co.jp/mcp";
+const QMU_MCP_URL = "https://qmu.co.jp/mcp";
 const MCP_PROTOCOL_VERSION = "2025-11-25";
 
 interface JsonRpcResponse {
@@ -103,7 +103,7 @@ export default function registerQmuMcpExtension(pi: {
     name: "qmu_search_content",
     label: "qmu Search Content",
     description:
-      "Search published qmu engineering policies, design patterns, and articles by keyword via https://mcp.qmu.co.jp/mcp. Use it to discover which articles apply to a task, then pass a result's path to qmu_get_article to read the article.",
+      "Search published qmu engineering policies, design patterns, and articles by keyword via https://qmu.co.jp/mcp. Use it to discover which articles apply to a task, then pass a result's path to qmu_get_article to read the article.",
     parameters: Type.Object({
       query: Type.String({
         minLength: 1,
@@ -129,7 +129,7 @@ export default function registerQmuMcpExtension(pi: {
     name: "qmu_get_article",
     label: "qmu Get Article",
     description:
-      "Read a published qmu policy or article by path (for example '/implementation/directory-structure' or '/en/design/modeless-design') from https://mcp.qmu.co.jp/mcp.",
+      "Read a published qmu policy or article by path (for example '/implementation/directory-structure' or '/en/design/modeless-design') from https://qmu.co.jp/mcp.",
     parameters: Type.Object({
       collection: Type.Optional(
         Type.Literal("docs", {

@@ -48,6 +48,8 @@ const outputs = {
   [`${P}/.codex-plugin/mcp.json`]: json({ mcpServers: { [mcp.name]: { type: "streamable-http", url: mcp.url } } }),
   [`${P}/plugin.json`]: json({ name, version, description, logo, author, license, homepage, repository }),
   [`${P}/mcp_config.json`]: json({ mcpServers: { [mcp.name]: { url: mcp.url } } }),
+  // Opt-in catalog of qmu documentation MCP servers, read by the manual on demand.
+  [`${P}/skills/workaholic/mcp-servers.json`]: json(spec.docsMcp),
   "opencode.json": json({
     $schema: "https://opencode.ai/config.json",
     mcp: { servers: { [mcp.name]: { type: "remote", url: mcp.url, oauth: false } } },

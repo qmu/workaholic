@@ -5,6 +5,22 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+if (process.argv.includes("--help")) {
+  console.log(`Usage: node scripts/sync-manifests.mjs [--check]
+
+Project plugin.spec.json into every harness manifest, package.json, and the MCP
+constants of the OpenCode and Pi bridges.
+
+Options:
+  --check  Write nothing; report projections that differ from plugin.spec.json.
+  --help   Show this help and exit.
+
+Exit codes:
+  0  Projections written (with --check: all projections match)
+  1  With --check: a projection drifted; or an unexpected error occurred`);
+  process.exit(0);
+}
+
 const ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 const P = "plugins/workaholic";
 const check = process.argv.includes("--check");

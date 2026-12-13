@@ -46,4 +46,4 @@ scripts/
 
 The documentation site uses plggpress with [plggstrap](https://plggstrap.qmu.co.jp/), the plgg design system.
 
-Edit `plugin.spec.json`, run `node scripts/sync-manifests.mjs`, and commit the projections with it. Run `node scripts/validate.mjs` before committing. Pushing a new version to `main` publishes a GitHub release.
+Edit `plugin.spec.json`, run `node scripts/sync-manifests.mjs`, and commit the projections with it. Run `node scripts/validate.mjs` before committing. Pushing a new version to `main` publishes a GitHub release. Each script prints its usage, arguments, and exit codes with `--help`.

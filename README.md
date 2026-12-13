@@ -28,13 +28,15 @@ The read-only documentation MCP servers of qmu's products (plgg, plggpress, plgg
 
 ```text
 plugin.spec.json                 # single source: metadata, MCP server, docs MCP catalog
+.claude-plugin/, .agents/plugins/, opencode.json   # [generated] marketplaces and OpenCode config
 plugins/workaholic/
   skills/workaholic/SKILL.md     # the manual
   skills/workaholic/mcp-servers.json  # [generated] opt-in qmu docs MCP catalog
   rules/AGENTS.md                # always-on pointer to the manual
-  opencode/index.mjs             # OpenCode bridge
-  pi/qmu-mcp.ts                  # Pi bridge to the qmu MCP server
-  *.json, .claude-plugin/, .codex-plugin/   # [generated] harness manifests
+  opencode/index.mjs             # OpenCode bridge (MCP URL stamped from the spec)
+  pi/qmu-mcp.ts                  # Pi bridge to the qmu MCP server (stamped from the spec)
+  assets/logo.svg                # plugin logo
+  plugin.json, mcp_config.json, .claude-plugin/, .codex-plugin/   # [generated] harness manifests
 site/                            # documentation site (plggpress) served at workaholic.qmu.co.jp
 scripts/
   sync-manifests.mjs             # projects plugin.spec.json (--check reports drift)

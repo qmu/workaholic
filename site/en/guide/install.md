@@ -7,6 +7,7 @@ To use workaholic, you need Git and one of the five supported coding agents: Cla
 Installing workaholic adds the following to your coding agent:
 
 - The `workaholic` skill, which is the work manual itself.
+- The `relay` skill, for handing work to other models and agents (see [Handing work to other models](/usage/relay)).
 - The `qmu` MCP server at `https://handbook.qmu.co.jp/mcp` (public, no authentication).
 - The documentation MCP servers of qmu's products (below).
 

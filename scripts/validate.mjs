@@ -5,6 +5,19 @@ import * as nodeModule from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+if (process.argv.includes("--help")) {
+  console.log(`Usage: node scripts/validate.mjs
+
+Hermetically validate every harness: manifest projections (sync-manifests
+--check), the OpenCode and Pi bridges, skills, rules, and the zero-build layout.
+Takes no arguments and prints one OK/FAIL line per check.
+
+Exit codes:
+  0  All checks passed
+  1  At least one check failed (or an unexpected error occurred)`);
+  process.exit(0);
+}
+
 const REPO_ROOT = resolve(fileURLToPath(import.meta.url), "../..");
 const SPEC = JSON.parse(readFileSync(join(REPO_ROOT, "plugin.spec.json"), "utf8"));
 const EXPECTED_MCP_NAME = SPEC.mcp.name;

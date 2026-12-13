@@ -5,5 +5,5 @@
 - **Roll back**: revert the commit on `main` and push a higher patch version.
 
 - **Documentation site**: `cd site && npm ci && npm run deploy` builds the plggpress site and deploys the `workaholic-site` Cloudflare Worker to `https://workaholic.qmu.co.jp` (wrangler login required; nothing deploys from CI).
-- **Confirm**: `curl -s https://workaholic.qmu.co.jp/ | grep '<title>Workaholic'` and the same for `/en/`.
+- **Confirm**: `curl -s https://workaholic.qmu.co.jp/ | grep -c '<title>workaholic</title>'` prints 1, and the same for `/en/`; then `curl -s` a page the change touched (with its trailing slash, such as `/guide/install/`) and grep for the new text, since the title alone does not show the new version is live.
 - **Roll back**: `npx wrangler rollback` in `site/`.

@@ -230,6 +230,20 @@ if (pkg) {
     if (!EXPECTED_SKILLS.includes(dir)) fail(`skills/${dir} is not listed in plugin.spec.json skills`);
   }
 
+  // Skill names must be unique: in plugin.spec.json and across SKILL.md frontmatter.
+  const specDupes = EXPECTED_SKILLS.filter((n, i) => EXPECTED_SKILLS.indexOf(n) !== i);
+  if (specDupes.length > 0) fail(`plugin.spec.json skills lists duplicate names: ${[...new Set(specDupes)].join(", ")}`);
+  const skillNameOwners = new Map();
+  for (const dir of skillDirs) {
+    const mdPath = join(REPO_ROOT, "plugins/workaholic/skills", dir, "SKILL.md");
+    if (!existsSync(mdPath)) continue;
+    const name = readFileSync(mdPath, "utf8").match(/^---\n[\s\S]*?^name:\s*(\S+)/m)?.[1];
+    if (!name) continue;
+    if (skillNameOwners.has(name)) {
+      fail(`skill name '${name}' is declared by both skills/${skillNameOwners.get(name)} and skills/${dir}`);
+    } else skillNameOwners.set(name, dir);
+  }
+
   // Claude Code has no always-on rules field; its manifest prints the pointer rule at session start.
   const claudeHooks = readJson("plugins/workaholic/.claude-plugin/plugin.json")?.hooks;
   if (!JSON.stringify(claudeHooks?.SessionStart ?? "").includes("rules/AGENTS.md")) {

@@ -1,12 +1,12 @@
 ---
 name: workaholic
 description: >-
-  The work manual for development in a repository. Read it before acting on any
-  request that changes or ships code: building a feature, fixing a bug,
-  refactoring, writing tests, committing, opening or merging a pull request,
-  releasing, or deploying. It says how to clarify the request, apply qmu's
-  engineering policies, isolate, verify and record the work, and when to ask
-  the human for a merge or deploy decision.
+  Steps for turning a code change request into verified, shipped work.
+  Read it before acting on any request that changes or ships code: building a
+  feature, fixing a bug, refactoring, writing tests, committing, opening or
+  merging a pull request, releasing, or deploying. It says how to clarify the
+  request, apply qmu's policies, isolate, verify and record the work, and when
+  to ask the human for a merge or deploy decision.
 ---
 
 # Work Manual

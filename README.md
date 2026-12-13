@@ -20,21 +20,18 @@ What the agent does by the manual:
 | OpenCode | add `"plugin": ["github:qmu/workaholic"]` to `opencode.json` (or copy [`opencode.json`](./opencode.json)) |
 | Pi | `pi install git:github.com/qmu/workaholic` |
 
-Each install registers the `qmu` MCP server and the `workaholic` skill. Antigravity, OpenCode 1.x, and Claude Code also load [`rules/AGENTS.md`](./plugins/workaholic/rules/AGENTS.md), a three-line always-on pointer to the manual; the others rely on the skill's description. Pi reaches the policies through `qmu_search_content` and `qmu_get_article` in [`pi/qmu-mcp.ts`](./plugins/workaholic/pi/qmu-mcp.ts).
-
-The read-only documentation MCP servers of qmu's products (plgg, plggpress, plggstrap, plgg-flow, hrns) ship as an opt-in catalog, [`mcp-servers.json`](./plugins/workaholic/skills/workaholic/mcp-servers.json); none load by default, and the agent enables only the one a task needs.
+Each install registers the `workaholic` skill and six read-only MCP servers: `qmu` for the engineering policies, and the documentation servers of qmu's products (`plgg`, `plggpress`, `plggstrap`, `plgg-flow`, `hrns`), all public with no authentication. Antigravity, OpenCode 1.x, and Claude Code also load [`rules/AGENTS.md`](./plugins/workaholic/rules/AGENTS.md), a three-line always-on pointer to the manual; the others rely on the skill's description. Pi reaches them through `<server>_search_content` and `<server>_get_article` (for example `qmu_search_content`, `plgg_flow_get_article`) in [`pi/qmu-mcp.ts`](./plugins/workaholic/pi/qmu-mcp.ts).
 
 ## Repository Layout
 
 ```text
-plugin.spec.json                 # single source: metadata, MCP server, docs MCP catalog
+plugin.spec.json                 # single source: metadata and MCP servers
 .claude-plugin/, .agents/plugins/, opencode.json   # [generated] marketplaces and OpenCode config
 plugins/workaholic/
   skills/workaholic/SKILL.md     # the manual
-  skills/workaholic/mcp-servers.json  # [generated] opt-in qmu docs MCP catalog
   rules/AGENTS.md                # always-on pointer to the manual
-  opencode/index.mjs             # OpenCode bridge (MCP URL stamped from the spec)
-  pi/qmu-mcp.ts                  # Pi bridge to the qmu MCP server (stamped from the spec)
+  opencode/index.mjs             # OpenCode bridge (MCP servers stamped from the spec)
+  pi/qmu-mcp.ts                  # Pi bridge to the MCP servers (stamped from the spec)
   assets/logo.svg                # plugin logo
   plugin.json, mcp_config.json, .claude-plugin/, .codex-plugin/   # [generated] harness manifests
 site/                            # documentation site (plggpress) served at workaholic.qmu.co.jp

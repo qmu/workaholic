@@ -28,6 +28,9 @@ const spec = JSON.parse(readFileSync(join(ROOT, "plugin.spec.json"), "utf8"));
 const { name, version, description, license, homepage, repository, keywords, logo, mcp } = spec;
 const author = { name: spec.author.name, email: spec.author.email };
 const json = (o) => JSON.stringify(o, null, 2) + "\n";
+// Every MCP server the plugin registers: the qmu policy server, then the product docs servers.
+const servers = { [mcp.name]: mcp.url, ...spec.docsMcp };
+const serverMap = (f) => Object.fromEntries(Object.entries(servers).map(([n, url]) => [n, f(url)]));
 const read = (rel) => (existsSync(join(ROOT, rel)) ? readFileSync(join(ROOT, rel), "utf8") : null);
 
 const outputs = {
@@ -47,7 +50,7 @@ const outputs = {
   }),
   [`${P}/.claude-plugin/plugin.json`]: json({
     name, description, version, author, homepage, repository, license,
-    mcpServers: { [mcp.name]: { type: "streamable-http", url: mcp.url } },
+    mcpServers: serverMap((url) => ({ type: "streamable-http", url })),
     // Claude Code has no always-on rules field; print the pointer rule at session start.
     hooks: {
       SessionStart: [{ hooks: [{ type: "command", command: 'cat "${CLAUDE_PLUGIN_ROOT}/rules/AGENTS.md"' }] }],
@@ -61,14 +64,12 @@ const outputs = {
       category: "Productivity", composerIcon: `./${logo}`,
     },
   }),
-  [`${P}/.codex-plugin/mcp.json`]: json({ mcpServers: { [mcp.name]: { type: "streamable-http", url: mcp.url } } }),
+  [`${P}/.codex-plugin/mcp.json`]: json({ mcpServers: serverMap((url) => ({ type: "streamable-http", url })) }),
   [`${P}/plugin.json`]: json({ name, version, description, logo, author, license, homepage, repository }),
-  [`${P}/mcp_config.json`]: json({ mcpServers: { [mcp.name]: { url: mcp.url } } }),
-  // Opt-in catalog of qmu documentation MCP servers, read by the manual on demand.
-  [`${P}/skills/workaholic/mcp-servers.json`]: json(spec.docsMcp),
+  [`${P}/mcp_config.json`]: json({ mcpServers: serverMap((url) => ({ url })) }),
   "opencode.json": json({
     $schema: "https://opencode.ai/config.json",
-    mcp: { servers: { [mcp.name]: { type: "remote", url: mcp.url, oauth: false } } },
+    mcp: { servers: serverMap((url) => ({ type: "remote", url, oauth: false })) },
     skills: [`./${P}/skills`],
     instructions: [`./${P}/rules/AGENTS.md`],
   }),
@@ -84,15 +85,15 @@ outputs["package.json"] = json(pkg);
 const stamp = (rel, pairs) => {
   let src = read(rel);
   for (const [key, value] of pairs) {
-    const re = new RegExp(`(const ${key} = )"[^"]*";`);
-    if (!re.test(src)) throw new Error(`${rel}: missing 'const ${key} = "...";'`);
-    src = src.replace(re, `$1"${value}";`);
+    const re = new RegExp(`(const ${key}(?::[^=]*)? = ).*;`);
+    if (!re.test(src)) throw new Error(`${rel}: missing 'const ${key} = ...;'`);
+    src = src.replace(re, `$1${JSON.stringify(value)};`);
   }
   return src;
 };
-outputs[`${P}/opencode/index.mjs`] = stamp(`${P}/opencode/index.mjs`, [["QMU_MCP_URL", mcp.url]]);
+outputs[`${P}/opencode/index.mjs`] = stamp(`${P}/opencode/index.mjs`, [["MCP_SERVERS", servers]]);
 outputs[`${P}/pi/qmu-mcp.ts`] = stamp(`${P}/pi/qmu-mcp.ts`, [
-  ["QMU_MCP_URL", mcp.url],
+  ["MCP_SERVERS", servers],
   ["MCP_PROTOCOL_VERSION", mcp.protocolVersion],
 ]);
 

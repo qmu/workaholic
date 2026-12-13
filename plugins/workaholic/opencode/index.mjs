@@ -2,13 +2,13 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// QMU_MCP_URL is stamped from plugin.spec.json by scripts/sync-manifests.mjs.
-export const QMU_MCP_URL = "https://handbook.qmu.co.jp/mcp";
+// MCP_SERVERS is stamped from plugin.spec.json by scripts/sync-manifests.mjs.
+export const MCP_SERVERS = {"qmu":"https://handbook.qmu.co.jp/mcp","plgg":"https://plgg.qmu.co.jp/mcp","plggpress":"https://plggpress.qmu.co.jp/mcp","plggstrap":"https://plggstrap.qmu.co.jp/mcp","plgg-flow":"https://plgg-flow.qmu.co.jp/mcp","hrns":"https://hrns.qmu.co.jp/mcp"};
 const PLUGIN_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const SKILLS_DIR = resolve(PLUGIN_DIR, "skills");
 export const RULES_FILE = resolve(PLUGIN_DIR, "rules/AGENTS.md");
 
-const QMU_SERVER = { type: "remote", url: QMU_MCP_URL, oauth: false };
+const remote = (url) => ({ type: "remote", url, oauth: false });
 
 // Minimal frontmatter reader for this plugin's own SKILL.md files
 // (scalar `name`, scalar or folded `description`).
@@ -49,7 +49,9 @@ export default {
   setup(api) {
     const disposers = [
       api.mcp.transform((servers) => {
-        if (!servers.get("qmu")) servers.set("qmu", { ...QMU_SERVER });
+        for (const [name, url] of Object.entries(MCP_SERVERS)) {
+          if (!servers.get(name)) servers.set(name, remote(url));
+        }
       }),
       api.skill.transform((skills) => {
         for (const skill of listSkills()) skills.add(skill);
@@ -65,7 +67,7 @@ export default {
 export const WorkaholicPlugin = async () => ({
   async config(config) {
     config.mcp ??= {};
-    config.mcp.qmu ??= { ...QMU_SERVER, enabled: true };
+    for (const [name, url] of Object.entries(MCP_SERVERS)) config.mcp[name] ??= { ...remote(url), enabled: true };
     config.skills ??= {};
     config.skills.paths ??= [];
     if (!config.skills.paths.includes(SKILLS_DIR)) config.skills.paths.push(SKILLS_DIR);

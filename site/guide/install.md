@@ -4,16 +4,17 @@ workaholic を使うには、Git と、対応するコーディングエージ�
 
 ## 導入で登録されるもの
 
-どのエージェントでも、導入によって次の二つが登録されます。
+どのエージェントでも、導入によって次のものが登録されます。
 
 - `workaholic` スキル（エージェントが読む勤務マニュアル本体）
 - `qmu` MCP サーバー（`https://handbook.qmu.co.jp/mcp`、認証不要）
+- qmu の各製品のドキュメント MCP サーバー（下表）
 
-Antigravity、OpenCode 1.x、Claude Code では、コードを変更・出荷する依頼の前にマニュアルを読むよう伝える 3 行の常時ルールもあわせて読み込まれます。OpenAI Codex、OpenCode 2.x、Pi はスキルの説明文を手がかりにマニュアルを読み込みます。Pi では MCP サーバーへの接続を同梱のブリッジ拡張が受け持ち、`qmu_search_content` と `qmu_get_article` の二つのツールを登録します。
+Antigravity、OpenCode 1.x、Claude Code では、コードを変更・出荷する依頼の前にマニュアルを読むよう伝える 3 行の常時ルールもあわせて読み込まれます。OpenAI Codex、OpenCode 2.x、Pi はスキルの説明文を手がかりにマニュアルを読み込みます。Pi では MCP サーバーへの接続を同梱のブリッジ拡張が受け持ち、サーバーごとに `<サーバー名>_search_content` と `<サーバー名>_get_article`（例：`qmu_search_content`、`plgg_flow_get_article`）を登録します。
 
-### 必要なときだけ使う製品ドキュメントの MCP サーバー
+### 製品ドキュメントの MCP サーバー
 
-qmu の各製品のドキュメントサイトも、認証不要・読み取り専用の MCP サーバーを `/mcp` で公開しています。これらは一覧ファイル（スキル内の `mcp-servers.json`）として同梱されますが、既定では登録されません。作業で該当製品の資料が必要になったとき、エージェントがそのサーバーだけを有効にするか、HTTP で直接呼び出します。
+qmu の各製品のドキュメントサイトも、認証不要・読み取り専用の MCP サーバーを `/mcp` で公開しています。workaholic はこれらを `qmu` とあわせて標準で登録するため、作業が該当製品に関わるとき、エージェントはいつでもその資料を参照できます。
 
 | 名前 | URL |
 | --- | --- |
@@ -22,8 +23,6 @@ qmu の各製品のドキュメントサイトも、認証不要・読み取り�
 | `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
 | `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
 | `hrns` | `https://hrns.qmu.co.jp/mcp` |
-
-手動で有効にする場合は、たとえば Claude Code で `claude mcp add --transport http plgg https://plgg.qmu.co.jp/mcp` を実行します。
 
 ## エージェント別の導入手順
 

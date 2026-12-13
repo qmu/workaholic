@@ -23,6 +23,8 @@ const SPEC = JSON.parse(readFileSync(join(REPO_ROOT, "plugin.spec.json"), "utf8"
 const EXPECTED_MCP_NAME = SPEC.mcp.name;
 const EXPECTED_MCP_URL = SPEC.mcp.url;
 const EXPECTED_SKILLS = SPEC.skills;
+// The policy server and every product docs server are registered by default.
+const EXPECTED_SERVERS = { [EXPECTED_MCP_NAME]: EXPECTED_MCP_URL, ...SPEC.docsMcp };
 const SKILL_SIZE_LIMIT = 4096;
 
 let failures = 0;
@@ -76,9 +78,11 @@ if (pkg) {
         skill: { transform: async (fn) => (fn({ add: (s) => skills.push(s) }), { dispose() {} }) },
       };
       const cleanup = await def.setup(api);
-      const server = servers.get(EXPECTED_MCP_NAME);
-      if (server?.type !== "remote" || server?.url !== EXPECTED_MCP_URL || server?.oauth !== false) {
-        fail(`OpenCode 2.x setup did not register ${EXPECTED_MCP_NAME} remote MCP without auth`);
+      for (const [name, url] of Object.entries(EXPECTED_SERVERS)) {
+        const server = servers.get(name);
+        if (server?.type !== "remote" || server?.url !== url || server?.oauth !== false) {
+          fail(`OpenCode 2.x setup did not register ${name} remote MCP without auth`);
+        }
       }
       const ids = skills.map((s) => s.id).sort();
       if (JSON.stringify(ids) !== JSON.stringify([...EXPECTED_SKILLS].sort())) {
@@ -97,11 +101,10 @@ if (pkg) {
       const hooks = await pluginFn({});
       const testConfig = {};
       await hooks.config(testConfig);
-      if (
-        testConfig.mcp?.[EXPECTED_MCP_NAME]?.url !== EXPECTED_MCP_URL ||
-        testConfig.mcp?.[EXPECTED_MCP_NAME]?.oauth !== false
-      ) {
-        fail(`OpenCode plugin hook did not inject ${EXPECTED_MCP_NAME} MCP config`);
+      for (const [name, url] of Object.entries(EXPECTED_SERVERS)) {
+        if (testConfig.mcp?.[name]?.url !== url || testConfig.mcp?.[name]?.oauth !== false) {
+          fail(`OpenCode plugin hook did not inject ${name} MCP config`);
+        }
       }
       const expectedSkillsDir = join(REPO_ROOT, "plugins/workaholic/skills");
       if (!testConfig.skills?.paths?.includes(expectedSkillsDir)) {
@@ -137,8 +140,6 @@ if (pkg) {
     const piSrc = readFileSync(piExtPath, "utf8");
     for (const requiredToken of [
       EXPECTED_MCP_URL,
-      "qmu_search_content",
-      "qmu_get_article",
       "MCP-Protocol-Version",
     ]) {
       if (!piSrc.includes(requiredToken)) {
@@ -169,9 +170,12 @@ if (pkg) {
         },
       });
 
-      for (const expectedTool of ["qmu_search_content", "qmu_get_article"]) {
-        if (!registeredTools.has(expectedTool)) {
-          fail(`Pi extension did not register '${expectedTool}' at runtime`);
+      for (const name of Object.keys(EXPECTED_SERVERS)) {
+        const prefix = name.replace(/-/g, "_");
+        for (const expectedTool of [`${prefix}_search_content`, `${prefix}_get_article`]) {
+          if (!registeredTools.has(expectedTool)) {
+            fail(`Pi extension did not register '${expectedTool}' at runtime`);
+          }
         }
       }
 
@@ -207,6 +211,10 @@ if (pkg) {
           res.content?.[0]?.text !== '{"results":[]}'
         ) {
           fail("Pi extension runtime tool execution sent unexpected MCP payload");
+        }
+        await registeredTools.get("plgg_flow_get_article").execute("call-2", { path: "/en" });
+        if (capturedReq.url !== EXPECTED_SERVERS["plgg-flow"] || JSON.parse(capturedReq.init.body).params.name !== "get_article") {
+          fail("Pi extension plgg_flow_get_article did not call the plgg-flow MCP server");
         }
       } finally {
         globalThis.fetch = origFetch;

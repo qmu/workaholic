@@ -8,6 +8,7 @@ What the agent does by the manual:
 - **Applies standards**: reads qmu's engineering policies live from [`https://handbook.qmu.co.jp/mcp`](https://handbook.qmu.co.jp/mcp) (no authentication, nothing cached).
 - **Works safely**: an isolated `git worktree`, reviewable commits, checks it actually ran.
 - **Keeps a record**: a Markdown file under `.workaholic/changes/` for each change a commit message cannot explain, reused as the pull request body.
+- **Relays**: when you name other models or harnesses ("design with carbon high and astra, then implement with sol fast"), the [`relay`](./plugins/workaholic/skills/relay/SKILL.md) skill drives `claude`, `codex`, and `agy` headless from whichever one you are in.
 - **Checks in**: asks you "merge now?" and "deploy now?" when the evidence is ready, and never pushes, merges, releases, or deploys without your yes.
 
 ## Installation
@@ -20,7 +21,7 @@ What the agent does by the manual:
 | OpenCode | add `"plugin": ["github:qmu/workaholic"]` to `opencode.json` (or copy [`opencode.json`](./opencode.json)) |
 | Pi | `pi install git:github.com/qmu/workaholic` |
 
-Each install registers the `workaholic` skill and six read-only MCP servers: `qmu` for the engineering policies, and the documentation servers of qmu's products (`plgg`, `plggpress`, `plggstrap`, `plgg-flow`, `hrns`), all public with no authentication. Antigravity, OpenCode 1.x, and Claude Code also load [`rules/AGENTS.md`](./plugins/workaholic/rules/AGENTS.md), a three-line always-on pointer to the manual; the others rely on the skill's description. Pi reaches them through `<server>_search_content` and `<server>_get_article` (for example `qmu_search_content`, `plgg_flow_get_article`) in [`pi/qmu-mcp.ts`](./plugins/workaholic/pi/qmu-mcp.ts).
+Each install registers the `workaholic` and `relay` skills and six read-only MCP servers: `qmu` for the engineering policies, and the documentation servers of qmu's products (`plgg`, `plggpress`, `plggstrap`, `plgg-flow`, `hrns`), all public with no authentication. Antigravity, OpenCode 1.x, and Claude Code also load [`rules/AGENTS.md`](./plugins/workaholic/rules/AGENTS.md), a three-line always-on pointer to the manual; the others rely on the skill's description. Pi reaches them through `<server>_search_content` and `<server>_get_article` (for example `qmu_search_content`, `plgg_flow_get_article`) in [`pi/qmu-mcp.ts`](./plugins/workaholic/pi/qmu-mcp.ts).
 
 ## Repository Layout
 
@@ -29,6 +30,7 @@ plugin.spec.json                 # single source: metadata and MCP servers
 .claude-plugin/, .agents/plugins/, opencode.json   # [generated] marketplaces and OpenCode config
 plugins/workaholic/
   skills/workaholic/SKILL.md     # the manual
+  skills/relay/SKILL.md          # cross-harness relay (claude, codex, agy headless)
   rules/AGENTS.md                # always-on pointer to the manual
   opencode/index.mjs             # OpenCode bridge (MCP servers stamped from the spec)
   pi/qmu-mcp.ts                  # Pi bridge to the MCP servers (stamped from the spec)

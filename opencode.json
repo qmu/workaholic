@@ -6,6 +6,31 @@
         "type": "remote",
         "url": "https://handbook.qmu.co.jp/mcp",
         "oauth": false
+      },
+      "plgg": {
+        "type": "remote",
+        "url": "https://plgg.qmu.co.jp/mcp",
+        "oauth": false
+      },
+      "plggpress": {
+        "type": "remote",
+        "url": "https://plggpress.qmu.co.jp/mcp",
+        "oauth": false
+      },
+      "plggstrap": {
+        "type": "remote",
+        "url": "https://plggstrap.qmu.co.jp/mcp",
+        "oauth": false
+      },
+      "plgg-flow": {
+        "type": "remote",
+        "url": "https://plgg-flow.qmu.co.jp/mcp",
+        "oauth": false
+      },
+      "hrns": {
+        "type": "remote",
+        "url": "https://hrns.qmu.co.jp/mcp",
+        "oauth": false
       }
     }
   },

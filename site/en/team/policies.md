@@ -8,7 +8,7 @@ qmu publishes its engineering policies for human readers on `https://qmu.co.jp` 
 
 The exact same articles are served to coding agents over the public MCP endpoint at `https://handbook.qmu.co.jp/mcp` with no login or API key. Because workaholic never bundles cached copies inside the plugin, policy updates take effect immediately without upgrading the plugin.
 
-Besides the policies, qmu's product documentation (plgg, hrns, and others) is served by MCP servers of the same shape. These are not loaded all the time; the agent enables only the server a task needs. See [Installation](/guide/install#product-documentation-mcp-servers-on-demand) for the list.
+Besides the policies, qmu's product documentation (plgg, hrns, and others) is served by MCP servers of the same shape. workaholic registers them by default as well. See [Installation](/guide/install#product-documentation-mcp-servers) for the list.
 
 ## How live lookup works
 

@@ -2,6 +2,21 @@
   "mcpServers": {
     "qmu": {
       "url": "https://handbook.qmu.co.jp/mcp"
+    },
+    "plgg": {
+      "url": "https://plgg.qmu.co.jp/mcp"
+    },
+    "plggpress": {
+      "url": "https://plggpress.qmu.co.jp/mcp"
+    },
+    "plggstrap": {
+      "url": "https://plggstrap.qmu.co.jp/mcp"
+    },
+    "plgg-flow": {
+      "url": "https://plgg-flow.qmu.co.jp/mcp"
+    },
+    "hrns": {
+      "url": "https://hrns.qmu.co.jp/mcp"
     }
   }
 }

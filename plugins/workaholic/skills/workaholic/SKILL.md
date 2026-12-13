@@ -23,7 +23,7 @@ The human asks in plain language and does not think about process. You own it: t
 
 Before design, implementation, testing, or operational decisions, read qmu's engineering policies live from the `qmu` MCP server: `search_content` with keywords, then `get_article` (`collection: "docs"`, `path`; `/en` is the index). On Pi the tools are `qmu_search_content` and `qmu_get_article`. Cite the paths you applied. If the server is unreachable, say so and continue.
 
-For qmu products (plgg, hrns, ...), `mcp-servers.json` beside this file lists their docs MCP servers; enable only the one needed (`claude mcp add --transport http <name> <url>`) or call it over HTTP.
+For qmu products (plgg, plggpress, plggstrap, plgg-flow, hrns), read their docs the same way from the MCP server named after the product (on Pi, `<name>_search_content`, `_` for `-`).
 
 ## 3. Work
 

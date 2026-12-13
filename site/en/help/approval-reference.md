@@ -9,7 +9,7 @@ Inside your local repository, the agent carries out non-destructive development 
 | Operation | Scope and boundary |
 | --- | --- |
 | Reading files and Git state | Inspecting repository code, config, `git worktree list`, and `.workaholic/` files |
-| Querying qmu engineering policies | Sending search keywords and article paths to `https://qmu.co.jp/mcp` |
+| Querying qmu engineering policies | Sending search keywords and article paths to `https://handbook.qmu.co.jp/mcp` |
 | Creating an isolated worktree | Running `git worktree add` under `.worktrees/<slug>` on `work/<slug>` with `.worktrees/` ignored |
 | Editing and running checks | Modifying files inside the worktree and executing tests, type checks, linters, or builds |
 | Committing and recording on the work branch | Creating commits on `work/<slug>` and maintaining `.workaholic/changes/` files |

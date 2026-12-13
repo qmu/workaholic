@@ -9,7 +9,7 @@ workaholic を導入したエージェントが、どこまでを自分の判断
 | 操作 | 範囲と条件 |
 | --- | --- |
 | ファイルと Git 履歴の読み取り | リポジトリ内のコード、設定、`git worktree list`、`.workaholic/` の確認 |
-| qmu エンジニアリング・ポリシーの検索・取得 | `https://qmu.co.jp/mcp` へのキーワード検索と記事取得 |
+| qmu エンジニアリング・ポリシーの検索・取得 | `https://handbook.qmu.co.jp/mcp` へのキーワード検索と記事取得 |
 | 作業用 worktree とブランチの作成 | `.worktrees/<slug>` と `work/<slug>` ブランチの作成（`.worktrees/` は Git 除外） |
 | worktree 内での編集と検証の実行 | コード編集、テスト・型検査・リンター・ビルドの実行 |
 | 作業ブランチへのコミットと変更記録の更新 | `work/<slug>` 上でのコミット作成、`.workaholic/changes/` の作成・更新 |

@@ -4,7 +4,7 @@
     "servers": {
       "qmu": {
         "type": "remote",
-        "url": "https://qmu.co.jp/mcp",
+        "url": "https://handbook.qmu.co.jp/mcp",
         "oauth": false
       }
     }

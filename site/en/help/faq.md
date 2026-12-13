@@ -10,11 +10,11 @@ No. Claude Code, OpenAI Codex, Antigravity, OpenCode, and Pi all load the same w
 
 No. Temporary worktrees under `.worktrees/` stay out of Git, and the only repository artifacts are clean commits and plain Markdown files under `.workaholic/changes/` that double as pull request descriptions. Teammates without workaholic simply review normal pull requests.
 
-## Do we need an account or API key for `https://qmu.co.jp/mcp`?
+## Do we need an account or API key for `https://handbook.qmu.co.jp/mcp`?
 
 No. The qmu policy MCP server is public and requires no authentication, token, or registration.
 
-## Is any of our source code sent to `https://qmu.co.jp/mcp`?
+## Is any of our source code sent to `https://handbook.qmu.co.jp/mcp`?
 
 No. The agent sends only search keywords to `search_content` and public article paths to `get_article`. Source files, diffs, and secrets never go to the policy server. What your coding agent sends to its own model provider continues to follow your agent and model provider settings.
 

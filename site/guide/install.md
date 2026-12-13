@@ -1,13 +1,13 @@
 # 導入
 
-workaholic を使うには、Git と、対応するコーディングエージェントのいずれか一つが必要です。qmu のエンジニアリング・ポリシーを参照するため `https://qmu.co.jp/mcp` へ HTTPS で接続できる環境を推奨しますが、接続できない環境でもエージェントはその旨を伝えたうえで作業を続行します。
+workaholic を使うには、Git と、対応するコーディングエージェントのいずれか一つが必要です。qmu のエンジニアリング・ポリシーを参照するため `https://handbook.qmu.co.jp/mcp` へ HTTPS で接続できる環境を推奨しますが、接続できない環境でもエージェントはその旨を伝えたうえで作業を続行します。
 
 ## 導入で登録されるもの
 
 どのエージェントでも、導入によって次の二つが登録されます。
 
 - `workaholic` スキル（エージェントが読む勤務マニュアル本体）
-- `qmu` MCP サーバー（`https://qmu.co.jp/mcp`、認証不要）
+- `qmu` MCP サーバー（`https://handbook.qmu.co.jp/mcp`、認証不要）
 
 Antigravity、OpenCode 1.x、Claude Code では、コードを変更・出荷する依頼の前にマニュアルを読むよう伝える 3 行の常時ルールもあわせて読み込まれます。OpenAI Codex、OpenCode 2.x、Pi はスキルの説明文を手がかりにマニュアルを読み込みます。Pi では MCP サーバーへの接続を同梱のブリッジ拡張が受け持ち、`qmu_search_content` と `qmu_get_article` の二つのツールを登録します。
 

@@ -1,13 +1,13 @@
 # Installation
 
-To use workaholic, you need Git and one of the five supported coding agents: Claude Code, OpenAI Codex, Antigravity, OpenCode, or Pi. Network access to `https://qmu.co.jp/mcp` lets the agent read qmu's engineering policies live; if that server cannot be reached, the agent tells you and continues working.
+To use workaholic, you need Git and one of the five supported coding agents: Claude Code, OpenAI Codex, Antigravity, OpenCode, or Pi. Network access to `https://handbook.qmu.co.jp/mcp` lets the agent read qmu's engineering policies live; if that server cannot be reached, the agent tells you and continues working.
 
 ## What installation registers
 
 Installing workaholic adds two things to your coding agent:
 
 - The `workaholic` skill, which is the work manual itself.
-- The `qmu` MCP server at `https://qmu.co.jp/mcp` (public, no authentication).
+- The `qmu` MCP server at `https://handbook.qmu.co.jp/mcp` (public, no authentication).
 
 Antigravity, OpenCode 1.x, and Claude Code also load a three-line always-on note instructing the agent to read the manual before changing or shipping code. OpenAI Codex, OpenCode 2.x, and Pi rely on the skill description to load the manual when needed. On Pi, a bundled TypeScript bridge exposes the policy server as `qmu_search_content` and `qmu_get_article`.
 

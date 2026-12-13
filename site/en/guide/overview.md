@@ -9,7 +9,7 @@ Many agent workflows ask the developer to drive the process step by step by call
 Once installed, the agent follows five habits on code changes:
 
 - It reads the repository before asking anything, then asks only what the code cannot answer, all in one message before starting.
-- It looks up qmu's engineering policies live from `https://qmu.co.jp/mcp` before making design, implementation, testing, or operational decisions.
+- It looks up qmu's engineering policies live from `https://handbook.qmu.co.jp/mcp` before making design, implementation, testing, or operational decisions.
 - It leaves your working checkout untouched and works in a separate git worktree, running checks to verify its own commits.
 - It writes a concise Markdown record under `.workaholic/changes/` for changes a commit message alone does not explain, and reuses that file as the pull request body.
 - It pauses at decision boundaries to ask whether to merge and whether to deploy, presenting check results, targets, confirmation steps, and rollback steps up front.

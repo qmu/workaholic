@@ -23,12 +23,12 @@ read the workaholic skill and work by it
 
 ### Cause
 
-Offline mode, a corporate firewall or proxy, or a transient network failure prevented HTTPS requests to `https://qmu.co.jp/mcp`.
+Offline mode, a corporate firewall or proxy, or a transient network failure prevented HTTPS requests to `https://handbook.qmu.co.jp/mcp`.
 
 ### Fix
 
 1. You do not need to restart your task. By design, the agent informs you that the policy server could not be reached and continues with implementation, verification, and change recording.
-2. If the warning happens on every session, check that your workstation can reach `https://qmu.co.jp/mcp` over HTTPS and that required proxy environment variables are passed through to your coding agent process.
+2. If the warning happens on every session, check that your workstation can reach `https://handbook.qmu.co.jp/mcp` over HTTPS and that required proxy environment variables are passed through to your coding agent process.
 
 ## An old worktree or `work/<slug>` branch is still sitting around
 

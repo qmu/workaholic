@@ -8,22 +8,24 @@ workaholic を使うには、Git と、対応するコーディングエージ�
 
 - `workaholic` スキル（エージェントが読む勤務マニュアル本体）
 - `relay` スキル（ほかのモデルやエージェントに作業を任せる手順。[他のモデルに作業を任せる](/usage/relay) を参照）
-- `qmu` MCP サーバー（`https://handbook.qmu.co.jp/mcp`、認証不要）
+- qmu Handbook MCP（ID `qmu`、`https://handbook.qmu.co.jp/mcp`、認証不要）
 - qmu の各製品のドキュメント MCP サーバー（下表）
 
 Antigravity、OpenCode 1.x、Claude Code では、コードを変更・出荷する依頼の前にマニュアルを読むよう伝える 3 行の常時ルールもあわせて読み込まれます。OpenAI Codex、OpenCode 2.x、Pi はスキルの説明文を手がかりにマニュアルを読み込みます。Pi では MCP サーバーへの接続を同梱のブリッジ拡張が受け持ち、サーバーごとに `<サーバー名>_search_content` と `<サーバー名>_get_article`（例：`qmu_search_content`、`plgg_flow_get_article`）を登録します。
 
 ### 製品ドキュメントの MCP サーバー
 
-qmu の各製品のドキュメントサイトも、認証不要・読み取り専用の MCP サーバーを `/mcp` で公開しています。workaholic はこれらを `qmu` とあわせて標準で登録するため、作業が該当製品に関わるとき、エージェントはいつでもその資料を参照できます。
+qmu の各製品のドキュメントサイトも、認証不要・読み取り専用の MCP サーバーを `/mcp` で公開しています。workaholic はこれらを qmu Handbook MCP とあわせて標準で登録するため、作業が該当製品に関わるとき、エージェントはいつでもその資料を参照できます。
 
-| 名前 | URL |
-| --- | --- |
-| `plgg` | `https://plgg.qmu.co.jp/mcp` |
-| `plggpress` | `https://plggpress.qmu.co.jp/mcp` |
-| `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
-| `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
-| `hrns` | `https://hrns.qmu.co.jp/mcp` |
+| 表示名 | ID | URL |
+| --- | --- | --- |
+| plgg Docs MCP | `plgg` | `https://plgg.qmu.co.jp/mcp` |
+| plggpress Docs MCP | `plggpress` | `https://plggpress.qmu.co.jp/mcp` |
+| plggstrap Docs MCP | `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
+| plgg-flow Docs MCP | `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
+| hrns Docs MCP | `hrns` | `https://hrns.qmu.co.jp/mcp` |
+
+表示名は各サーバーが名乗る名前で、各サイトの「MCP サーバーに接続」にも出ます。claude.ai や Claude Desktop でカスタムコネクタとして追加するときは、この表示名を名前に使ってください。ID はツール名や `claude mcp add` で使う名前で、変わりません。
 
 ## エージェント別の導入手順
 

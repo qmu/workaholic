@@ -34,7 +34,7 @@
 
 回答を受け取ると、エージェントは次の手順を自動で進めます。
 
-1. qmu のポリシー・サーバーで設計・実装・テストに関するポリシーを検索して読み込みます。
+1. qmu Handbook MCP で設計・実装・テストに関するポリシーを検索して読み込みます。
 2. `.worktrees/` が Git の除外対象に入っていることを確かめ、`.worktrees/orders-shipped-date` に作業用の worktree とブランチを作ります。
 3. worktree 側に `.workaholic/changes/20261211-101500-orders-shipped-date.md` を `status: active` で作成します。
 4. 実装とテストを書き、実際に `npm test` を実行して結果を確認します。

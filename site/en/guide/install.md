@@ -8,22 +8,24 @@ Installing workaholic adds the following to your coding agent:
 
 - The `workaholic` skill, which is the work manual itself.
 - The `relay` skill, for handing work to other models and agents (see [Handing work to other models](/usage/relay)).
-- The `qmu` MCP server at `https://handbook.qmu.co.jp/mcp` (public, no authentication).
+- qmu Handbook MCP (ID `qmu`) at `https://handbook.qmu.co.jp/mcp` (public, no authentication).
 - The documentation MCP servers of qmu's products (below).
 
 Antigravity, OpenCode 1.x, and Claude Code also load a three-line always-on note instructing the agent to read the manual before changing or shipping code. OpenAI Codex, OpenCode 2.x, and Pi rely on the skill description to load the manual when needed. On Pi, a bundled TypeScript bridge exposes each server as `<server>_search_content` and `<server>_get_article`, such as `qmu_search_content` or `plgg_flow_get_article`.
 
 ### Product documentation MCP servers
 
-Each qmu product documentation site also serves a public, read-only MCP server at `/mcp`. workaholic registers all of them alongside `qmu`, so the agent can read a product's documentation whenever a task involves it.
+Each qmu product documentation site also serves a public, read-only MCP server at `/mcp`. workaholic registers all of them alongside qmu Handbook MCP, so the agent can read a product's documentation whenever a task involves it.
 
-| Name | URL |
-| --- | --- |
-| `plgg` | `https://plgg.qmu.co.jp/mcp` |
-| `plggpress` | `https://plggpress.qmu.co.jp/mcp` |
-| `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
-| `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
-| `hrns` | `https://hrns.qmu.co.jp/mcp` |
+| Display name | ID | URL |
+| --- | --- | --- |
+| plgg Docs MCP | `plgg` | `https://plgg.qmu.co.jp/mcp` |
+| plggpress Docs MCP | `plggpress` | `https://plggpress.qmu.co.jp/mcp` |
+| plggstrap Docs MCP | `plggstrap` | `https://plggstrap.qmu.co.jp/mcp` |
+| plgg-flow Docs MCP | `plgg-flow` | `https://plgg-flow.qmu.co.jp/mcp` |
+| hrns Docs MCP | `hrns` | `https://hrns.qmu.co.jp/mcp` |
+
+The display name is what each server calls itself, and each site shows it under "Connect to the MCP server". Use it as the name when you add the server as a custom connector in claude.ai or Claude Desktop. The ID is the stable name used in tool names and `claude mcp add`.
 
 ## Install in your agent
 

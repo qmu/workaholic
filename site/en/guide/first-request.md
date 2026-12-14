@@ -34,7 +34,7 @@ Yes to both.
 
 With the requirements clear, the agent handles implementation without touching your base checkout:
 
-1. It searches and reads applicable engineering policies from the qmu MCP server.
+1. It searches and reads applicable engineering policies from qmu Handbook MCP.
 2. It makes sure `.worktrees/` is ignored by Git and creates an isolated worktree at `.worktrees/orders-shipped-date` on a new branch.
 3. Inside the worktree, it creates `.workaholic/changes/20261211-101500-orders-shipped-date.md` with `status: active`.
 4. It implements the filter and tests, then runs `npm test` to verify behavior.

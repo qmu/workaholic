@@ -9,7 +9,7 @@ Many agent workflows ask the developer to drive the process step by step by call
 Once installed, the agent follows five habits on code changes:
 
 - It reads the repository before asking anything, then asks only what the code cannot answer, all in one message before starting.
-- It looks up qmu's engineering policies live from `https://handbook.qmu.co.jp/mcp` before making design, implementation, testing, or operational decisions.
+- It looks up qmu's engineering policies live from qmu Handbook MCP (`https://handbook.qmu.co.jp/mcp`) before making design, implementation, testing, or operational decisions.
 - It leaves your working checkout untouched and works in a separate git worktree, running checks to verify its own commits.
 - It writes a concise Markdown record under `.workaholic/changes/` for changes a commit message alone does not explain, and reuses that file as the pull request body.
 - It opens a pull request, has a fresh agent review the diff, and merges once required checks pass; it pauses to ask whether to deploy, presenting the target, confirmation steps, and rollback steps up front.
@@ -45,6 +45,6 @@ The agent scales this process to the task. Read-only questions get a direct answ
 
 One developer can try workaholic without disrupting teammates who have not installed it yet. Temporary worktrees live under `.worktrees/`, which is excluded from Git, while `.workaholic/changes/` files are plain Markdown documents that serve as pull request descriptions.
 
-The qmu policy server is public and requires no account or token. Only search keywords and article paths are sent when looking up policies. workaholic is released under the MIT license.
+qmu Handbook MCP is public and requires no account or token. Only search keywords and article paths are sent when looking up policies. workaholic is released under the MIT license.
 
 Continue to [Installation](/guide/install) to set up your agent, or read [Your first request](/guide/first-request) to trace an example change end to end.

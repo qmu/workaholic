@@ -6,7 +6,7 @@ Before making design, implementation, testing, or operational decisions, the age
 
 qmu publishes its engineering policies for human readers on `https://qmu.co.jp` across six areas: planning, design, implementation, development, operations, and safety. Anyone on your team can browse those articles directly in a web browser.
 
-The exact same articles are served to coding agents over the public MCP endpoint at `https://handbook.qmu.co.jp/mcp` with no login or API key. Because workaholic never bundles cached copies inside the plugin, policy updates take effect immediately without upgrading the plugin.
+The exact same articles are served to coding agents over the public MCP server qmu Handbook MCP at `https://handbook.qmu.co.jp/mcp` with no login or API key. Because workaholic never bundles cached copies inside the plugin, policy updates take effect immediately without upgrading the plugin.
 
 Besides the policies, qmu's product documentation (plgg, hrns, and others) is served by MCP servers of the same shape. workaholic registers them by default as well. See [Installation](/guide/install#product-documentation-mcp-servers) for the list.
 

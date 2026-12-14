@@ -12,7 +12,7 @@ No. Temporary worktrees under `.worktrees/` stay out of Git, and the only reposi
 
 ## Do we need an account or API key for `https://handbook.qmu.co.jp/mcp`?
 
-No. The qmu policy MCP server is public and requires no authentication, token, or registration.
+No. qmu Handbook MCP, the policy server, is public and requires no authentication, token, or registration.
 
 ## Is any of our source code sent to `https://handbook.qmu.co.jp/mcp`?
 

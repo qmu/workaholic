@@ -52,11 +52,14 @@ Verify -> Impl "on failure,\nsend back with output"
 
 - Work happens in a worktree inside the repository (`.worktrees/<slug>`). Briefs and answers go in `.relay/` there and stay out of Git.
 - Design and review run read-only; only implementation may write. Every call gets the narrowest permission that does the job, never `--dangerously-*` or `bypassPermissions`.
+- When Claude Code makes the call, a deny rule stops any `--dangerously-*` argument even on an allowed command. Antigravity's allow rules match the start of a command and cannot deny a flag, so the lead checks each command line before it runs.
+- An empty answer is a failure, even when the exit code says success. Antigravity in read-only mode cannot run commands outside its sandbox and may end without answering, so the lead puts what it needs (help text, logs) in `.relay/` first and tells it not to run commands.
+- Parallel calls are each waited on, so a single failure is noticed.
 - Writers that would share files each get their own worktree.
 - Whichever agents are called, merging, releasing, and deploying still wait for your yes.
 
 ## Before you start
 
 - Install the commands for the agents you want to call (`claude`, `codex`, `agy`) on the same machine and sign in to each.
-- A call needs the network and the callee's settings directory (`~/.claude`, `~/.codex`, `~/.gemini`). An agent running in a sandbox asks for permission to run the call outside it.
+- A call needs the network and the callee's settings directory (`~/.claude`, `~/.codex`, `~/.gemini`). An agent running in a sandbox asks for permission to run the call outside it. Whether to exempt calls from Claude Code's sandbox (`sandbox.excludedCommands`) is your decision.
 - The agents that can be called are Claude Code, OpenAI Codex, and Antigravity. OpenCode and Pi can make the request but cannot be called.

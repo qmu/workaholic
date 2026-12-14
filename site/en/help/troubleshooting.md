@@ -19,7 +19,7 @@ read the workaholic skill and work by it
 2. If uncommitted edits were already made on your base checkout, ask the agent to move those changes into a proper `.worktrees/<slug>` worktree and restore your base checkout (it will ask before running any destructive reset).
 3. If the agent reports that no `workaholic` skill exists, revisit [Installation](/guide/install) and confirm that the plugin is installed and enabled in your coding agent.
 
-## The agent reported that the qmu policy server is unreachable
+## The agent reported that qmu Handbook MCP is unreachable
 
 ### Cause
 

@@ -45,6 +45,6 @@ The agent scales this process to the task. Read-only questions get a direct answ
 
 One developer can try workaholic without disrupting teammates who have not installed it yet. Temporary worktrees live under `.worktrees/`, which is excluded from Git, while `.workaholic/changes/` files are plain Markdown documents that serve as pull request descriptions.
 
-The qmu policy server is public and requires no account or token. Only search keywords and article paths are sent when looking up policies. workaholic is released under the MIT license.
+qmu Handbook MCP is public and requires no account or token. Only search keywords and article paths are sent when looking up policies. workaholic is released under the MIT license.
 
 Continue to [Installation](/guide/install) to set up your agent, or read [Your first request](/guide/first-request) to trace an example change end to end.

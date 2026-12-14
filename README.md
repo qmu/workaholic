@@ -9,7 +9,7 @@ What the agent does by the manual:
 - **Works safely**: an isolated `git worktree`, reviewable commits, checks it actually ran.
 - **Keeps a record**: a Markdown file under `.workaholic/changes/` for each change a commit message cannot explain, reused as the pull request body.
 - **Relays**: when you name other models or harnesses ("design with carbon high and astra, then implement with sol fast"), the [`relay`](./plugins/workaholic/skills/relay/SKILL.md) skill drives `claude`, `codex`, and `agy` headless from whichever one you are in.
-- **Checks in**: asks you "merge now?" and "deploy now?" when the evidence is ready, and never pushes, merges, releases, or deploys without your yes.
+- **Merges through pull requests**: opens a pull request for each verified change, has it reviewed, and merges it without asking; it asks you "deploy now?" when the evidence is ready, and never releases or deploys without your yes.
 
 ## Installation
 

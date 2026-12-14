@@ -12,9 +12,9 @@ Once installed, the agent follows five habits on code changes:
 - It looks up qmu's engineering policies live from `https://handbook.qmu.co.jp/mcp` before making design, implementation, testing, or operational decisions.
 - It leaves your working checkout untouched and works in a separate git worktree, running checks to verify its own commits.
 - It writes a concise Markdown record under `.workaholic/changes/` for changes a commit message alone does not explain, and reuses that file as the pull request body.
-- It pauses at decision boundaries to ask whether to merge and whether to deploy, presenting check results, targets, confirmation steps, and rollback steps up front.
+- It opens a pull request, has a fresh agent review the diff, and merges once required checks pass; it pauses to ask whether to deploy, presenting the target, confirmation steps, and rollback steps up front.
 
-The agent never pushes, merges, tags or publishes a release, deploys, adds a secret-scan exemption, or runs destructive operations without an explicit yes.
+The agent never pushes to the base branch outside a pull request, tags or publishes a release, deploys, adds a secret-scan exemption, or runs destructive operations without an explicit yes.
 
 ## A request from start to deploy
 
@@ -26,15 +26,15 @@ node Req label "Request in\nplain words"
 node Read label "Read repo and\nask open questions"
 node Pol label "Read live\nqmu policies"
 node Work label "Implement, verify\nand record in worktree"
-node MergeQ label "Ask to merge"
-node Merge label "Merge or open\npull request"
+node PR label "Open pull request\nand get it reviewed"
+node Merge label "Merge when\nchecks pass"
 node DepQ label "Ask to deploy"
 node Done label "Deploy and confirm"
 Req -> Read
 Read -> Pol
 Pol -> Work
-Work -> MergeQ
-MergeQ -> Merge "yes"
+Work -> PR
+PR -> Merge
 Merge -> DepQ "unreleased commits"
 DepQ -> Done "yes"
 ```

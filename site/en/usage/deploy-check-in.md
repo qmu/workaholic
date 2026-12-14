@@ -4,14 +4,14 @@ After a change is merged, if unreleased commits exist and the repository has a d
 
 ## The check-in sequence from verified branch to deploy
 
-How merge and deploy questions are sequenced depends on whether merging deploys automatically and whether a delivery path exists:
+When the deploy question comes depends on whether merging deploys automatically and whether a delivery path exists:
 
 ```plgg-flow
 layout layered down
 node Ready label "Verified, committed\nand secret-free"
 node Auto label "Does merging\ndeploy automatically"
-node BothQ label "Ask once for both\nmerge and deploy"
-node MergeQ label "Ask to merge or\nopen pull request"
+node BothQ label "Ask to deploy\nbefore merging"
+node PR label "Pull request,\nreview and merge"
 node Clean label "Remove worktree\nand work branch"
 node Path label "Delivery path\ndefined"
 node DepQ label "Ask to deploy with\ntarget and rollback"
@@ -19,9 +19,9 @@ node Obs label "Run confirmation\nand report result"
 node End label "Done"
 Ready -> Auto
 Auto -> BothQ "yes"
-Auto -> MergeQ "no"
+Auto -> PR "no"
 BothQ -> Obs "yes"
-MergeQ -> Clean "yes"
+PR -> Clean
 Clean -> Path
 Path -> DepQ "yes"
 Path -> End "no"

@@ -76,28 +76,22 @@ Operators need to list orders shipped on a specific calendar date from GET /orde
 - `GET /exports/orders.csv` builds its own filter query and does not yet accept `shipped_date`.
 ```
 
-## 3. Respond to the merge check-in
+## 3. The pull request and merge
 
-Once tests pass, the record is `done`, and the commits are verified free of secrets, the agent raises the merge decision:
+Once tests pass and the commits are verified free of secrets, the agent does not ask how to ship. It opens a pull request with the change record as its body, has a fresh agent review the diff, fixes what holds up, sets the record to `done`, and merges once the required checks pass:
 
 ```text
 Agent:
-The shipped_date filter is ready on work/orders-shipped-date.
+The shipped_date filter is merged into main (pull request #87).
 
 - Changes: added YYYY-MM-DD JST validation and filtering on GET /orders, unit and route tests, and change record .workaholic/changes/20261211-101500-orders-shipped-date.md.
 - Verification: npm test passed (48 tests). No secrets present in the commits.
-
-Would you like me to push the branch and open a pull request, or merge into main?
+- Review: a fresh agent noted a missing test for an empty shipped_date; added it and re-ran npm test (49 passed).
 ```
 
-If your team reviews every change on GitHub, reply to push and open a pull request; the agent reuses the change record directly as the pull request body. Here, suppose you ask it to merge into `main`:
+If you want another change before it merges, say so while it is in progress; the agent treats that as "not yet". If your branch protection requires a human approval, the agent stops at the open pull request and tells you.
 
-```text
-You:
-Merge into main and push main to origin.
-```
-
-After merging and pushing, the agent removes `.worktrees/orders-shipped-date` and deletes the local `work/orders-shipped-date` branch.
+After merging, the agent removes `.worktrees/orders-shipped-date` and deletes the local `work/orders-shipped-date` branch.
 
 It also mentions once that `GET /exports/orders.csv` was left untouched as a follow-up outside your request.
 

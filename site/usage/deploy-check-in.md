@@ -10,8 +10,8 @@
 layout layered down
 node Ready label "検証・コミット完了\n秘密情報なし"
 node Auto label "マージ自体が\nデプロイを起こすか"
-node BothQ label "マージとデプロイを\n1回で確認する"
-node MergeQ label "マージまたは\nプルリクエストを確認"
+node BothQ label "マージ前にデプロイを\n1回確認する"
+node MergeQ label "プルリクエストの\nレビュー後にマージ"
 node Clean label "マージ後に worktree と\n作業ブランチを削除"
 node Path label "デプロイ経路が\nあるか"
 node DepQ label "対象・手順・戻し方を\n添えてデプロイ確認"
@@ -20,8 +20,8 @@ node End label "完了"
 Ready -> Auto
 Auto -> BothQ "起こす"
 Auto -> MergeQ "起こさない"
-BothQ -> Obs "承認"
-MergeQ -> Clean "承認"
+BothQ -> Obs "承認後にマージ"
+MergeQ -> Clean "必須チェック通過"
 Clean -> Path
 Path -> DepQ "ある"
 Path -> End "ない"

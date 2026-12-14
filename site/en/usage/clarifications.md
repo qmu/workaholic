@@ -51,4 +51,4 @@ Once implementation starts, the agent does not pause over routine coding choices
 
 While waiting for your answer to any question, the agent continues work that does not depend on that decision.
 
-See [The merge check-in](/usage/merge-check-in) for how completed changes are presented for review, or [Troubleshooting](/help/troubleshooting) if the agent asks too much or too little in your repository.
+See [Pull requests and merging](/usage/merge-check-in) for how completed changes are reviewed and merged, or [Troubleshooting](/help/troubleshooting) if the agent asks too much or too little in your repository.

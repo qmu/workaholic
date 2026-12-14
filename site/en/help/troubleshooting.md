@@ -58,11 +58,11 @@ Sparse repository docs leave more domain conventions unspecified, while broad pr
 1. Document recurring team defaults — timezones, API compatibility rules, supported environments, directory layout — in `README.md` or repository architecture docs. Because the agent reads the repository before asking, documented conventions eliminate repeat questions.
 2. When a task has a sensitive design boundary you want to choose yourself, add one sentence to your request such as: `Before implementing, show me the options for handling existing records`.
 
-## A dummy test token blocked the merge check-in
+## A dummy test token blocked the pull request
 
 ### Cause
 
-A synthetic token or key-like fixture in tests matched the pre-merge secret inspection.
+A synthetic token or key-like fixture in tests matched the secret inspection that runs before a pull request is opened.
 
 ### Fix
 

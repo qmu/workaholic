@@ -56,7 +56,7 @@ Verify -> Impl "on failure,\nsend back with output"
 - An empty answer is a failure, even when the exit code says success. Antigravity in read-only mode cannot run commands outside its sandbox and may end without answering, so the lead puts what it needs (help text, logs) in `.relay/` first and tells it not to run commands.
 - Parallel calls are each waited on, so a single failure is noticed.
 - Writers that would share files each get their own worktree.
-- Whichever agents are called, merging, releasing, and deploying still wait for your yes.
+- Whichever agents are called, releasing and deploying still wait for your yes, and merging still goes through a reviewed pull request.
 
 ## Before you start
 

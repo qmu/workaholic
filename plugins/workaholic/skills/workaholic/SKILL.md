@@ -6,7 +6,7 @@ description: >-
   feature, fixing a bug, refactoring, writing tests, committing, opening or
   merging a pull request, releasing, or deploying. It says how to clarify the
   request, apply qmu's policies, isolate, verify and record the work, and when
-  to ask the human for a merge or deploy decision.
+  to ask the human for a deploy decision.
 ---
 
 # Work Manual
@@ -51,11 +51,11 @@ status: active   # active | done | dropped
 
 Raise each decision when it becomes actionable: once, with evidence, as one question. Meanwhile continue what does not depend on it.
 
-- **Merge**: when the change is verified, committed, its record (if any) `done`, and none of its commits holds a secret (token, key, credential, confidential client data; exemptions in `.workaholic/scan-allow`). Present the change and observed checks, then ask: pull request or merge into the base? A real secret stops everything.
-- **Release or deploy**: after the merge, when unreleased commits and a delivery path exist (`.workaholic/deployments.md`, else CI workflows and docs). Present the version or SHA, target, trigger, confirmation check, and rollback. If merging itself deploys, say so in the merge question and ask once.
+- **Merge**: never asked. When the change is verified, committed, its record (if any) `done`, and no commit holds a secret (token, key, credential, confidential client data; exemptions in `.workaholic/scan-allow`), open a pull request, have a fresh agent review the diff, fix what holds up, and merge it once checks pass. A real secret stops everything.
+- **Release or deploy**: after the merge, when unreleased commits and a delivery path exist (`.workaholic/deployments.md`, else CI workflows and docs). Present the version or SHA, target, trigger, confirmation check, and rollback. If merging itself deploys, ask this before merging.
 - **Scope**: when the work would change the outcome or needs their authority.
 - **Follow-ups**: list once at handoff; one taken up is a new change.
 
 A further edit request means "not yet"; a "no" or "later" stands until the state changes materially.
 
-These need a yes to a question naming the action and target, or a standing instruction covering both: pushing, merging into the base, tagging or publishing a release, deploying, destructive operations, and adding to `scan-allow`. After a merge, remove the worktree and branch you made for it; after a deploy, report the confirmation you observed.
+These need a yes to a question naming the action and target, or a standing instruction covering both: pushing to the base outside a pull request, tagging or publishing a release, deploying, destructive operations, and adding to `scan-allow`. After a merge, remove the worktree and branch you made for it; after a deploy, report the confirmation you observed.

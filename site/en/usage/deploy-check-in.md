@@ -20,7 +20,7 @@ node End label "Done"
 Ready -> Auto
 Auto -> BothQ "yes"
 Auto -> PR "no"
-BothQ -> Obs "yes"
+BothQ -> Obs "yes: review,\nmerge, clean up"
 PR -> Clean
 Clean -> Path
 Path -> DepQ "yes"

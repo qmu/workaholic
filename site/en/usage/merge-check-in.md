@@ -40,6 +40,7 @@ HMAC signature verification is merged into main (pull request #142).
 | Goal | What to do | What the agent does |
 | --- | --- | --- |
 | Request another adjustment before merge | `Include the request ID in the 401 log line too` | Treats this as "not yet", edits and re-verifies in the same worktree, and carries on to merge when ready |
+| Stop at the pull request this time | `Open the pull request but do not merge it this time` | Opens the pull request and reports without merging |
 | Review every change yourself | Turn on branch protection that requires a human approval | Opens the pull request, then stops and reports that your approval is needed |
 | Change how it ships | A standing instruction in your prompt or project instructions | Follows it, as long as it names the action and the target |
 

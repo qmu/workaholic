@@ -20,7 +20,7 @@ node End label "完了"
 Ready -> Auto
 Auto -> BothQ "起こす"
 Auto -> MergeQ "起こさない"
-BothQ -> Obs "承認後にマージ"
+BothQ -> Obs "承認後にレビュー・\nマージ・片付け"
 MergeQ -> Clean "必須チェック通過"
 Clean -> Path
 Path -> DepQ "ある"

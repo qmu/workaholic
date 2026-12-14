@@ -34,7 +34,7 @@ Offline mode, a corporate firewall or proxy, or a transient network failure prev
 
 ### Cause
 
-A conversation ended before merging, or you decided mid-task not to ship a change.
+A conversation ended before merging, branch protection is still blocking the merge, or you decided mid-task not to ship a change.
 
 ### Fix
 

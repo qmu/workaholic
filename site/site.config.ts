@@ -19,6 +19,7 @@ const qmuSites = [
 export default {
   title: "workaholic",
   copyright: "qmu co.,Inc.",
+  footerLink: { text: "qmu.co.jp", link: "https://qmu.co.jp/" },
   description: label(
     "コーディングエージェントの勤務マニュアル workaholic の使い方",
     "User guide to workaholic, a work manual for coding agents",

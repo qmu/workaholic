@@ -46,7 +46,7 @@ Each frontmatter key and section serves a specific role for reviewers:
 | Field or heading | Purpose |
 | --- | --- |
 | `title` | One-line imperative summary of the change |
-| `status` | `active` while work is in progress, `done` once verified and ready to merge, or `dropped` if the change is abandoned |
+| `status` | `active` while work is in progress, `done` once verified and review findings are fixed, just before merging, or `dropped` if the change is abandoned |
 | `## Why` | Problem statement or motivation that triggered the request |
 | `## Decisions` | Key design or implementation choices made, citing applied qmu policy paths |
 | `## Verification` | Exact checks executed and the results actually observed |
@@ -89,7 +89,7 @@ Workaholic was a tool a person operated: they invoked `ticket`, `drive`, `story`
 
 ## Reusing the record as a pull request body
 
-When you choose to open a pull request at [The merge check-in](/usage/merge-check-in), the agent uses the change record directly as the pull request body instead of drafting a separate summary that can drift from the branch.
+When the agent opens a pull request (see [Pull requests and merging](/usage/merge-check-in)), it uses the change record directly as the pull request body instead of drafting a separate summary that can drift from the branch.
 
 Reviewers get the motivation, trade-offs, policy citations, observed test runs, and deferred follow-ups in one place, and that exact document stays versioned alongside the code after merge.
 

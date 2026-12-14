@@ -11,7 +11,7 @@ layout layered down
 node Base label "手元の作業ツリー\nそのまま触られない"
 node Create label "worktree と\n作業ブランチを作成"
 node Edit label "実装・検証・コミット\n変更記録を更新"
-node Merge label "承認後にベースへ\nマージ"
+node Merge label "プルリクエストの\nレビュー後にマージ"
 node Remove label "worktree と\n作業ブランチを削除"
 Base -> Create
 Create -> Edit
@@ -52,4 +52,4 @@ Git の stash スタックは一つのリポジトリに属するすべての wo
 
 エージェントは新しい依頼に着手する前、`git worktree list` を実行して既存の worktree が残っていないかを調べます。同じ課題の worktree がすでにあれば、新しく作り直すのではなくその worktree で作業を続けます。
 
-マージの確認で承認を得てベースブランチへのマージが終わると、エージェントは役目を終えた `.worktrees/<slug>` と `work/<slug>` ブランチを削除します。中断して残った worktree を手動で整理したい場合は [トラブルシューティング](/help/troubleshooting) を参照してください。あわせてブランチ上に残る記録の仕組みは [変更記録とプルリクエスト](/repository/change-records) で説明します。
+プルリクエストのレビューと必須チェックを経てベースブランチへのマージが終わると、エージェントは役目を終えた `.worktrees/<slug>` と `work/<slug>` ブランチを削除します。中断して残った worktree を手動で整理したい場合は [トラブルシューティング](/help/troubleshooting) を参照してください。あわせてブランチ上に残る記録の仕組みは [変更記録とプルリクエスト](/repository/change-records) で説明します。

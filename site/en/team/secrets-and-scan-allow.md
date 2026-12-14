@@ -1,6 +1,6 @@
 # Secret checks and exemptions
 
-Before raising a merge check-in, the agent inspects the commits on its work branch to ensure no secrets are about to be pushed or merged into your base branch.
+Before opening a pull request, the agent inspects the commits on its work branch to ensure no secrets are about to be pushed or merged into your base branch.
 
 ## What stops a merge
 
@@ -11,7 +11,7 @@ The agent checks every commit in the change for four kinds of sensitive content:
 - Passwords, connection strings, and service credentials.
 - Confidential client or partner data.
 
-A real secret stops everything immediately. The agent will not ask to push, open a pull request, or merge until the secret has been removed from the branch's commit history; if a real credential was ever exposed, rotate or revoke it as well.
+A real secret stops everything immediately. The agent will not push, open a pull request, or merge until the secret has been removed from the branch's commit history; if a real credential was ever exposed, rotate or revoke it as well.
 
 ## When to use `.workaholic/scan-allow`
 
@@ -39,7 +39,7 @@ Keep exemptions narrow. Exempt the exact fixture file rather than a broad direct
 
 ## Adding an exemption always needs your yes
 
-The agent is never allowed to edit `.workaholic/scan-allow` quietly on its own just to clear a pre-merge check. Adding an entry to `.workaholic/scan-allow` is one of the six protected actions that always require an explicit yes naming both the action and the target path.
+The agent is never allowed to edit `.workaholic/scan-allow` quietly on its own just to clear the secret check. Adding an entry to `.workaholic/scan-allow` is one of the five protected actions that always require an explicit yes naming both the action and the target path.
 
 If the agent encounters what looks like a synthetic test fixture, it shows you the file and matching content and asks whether you want to exempt that path in `.workaholic/scan-allow`.
 

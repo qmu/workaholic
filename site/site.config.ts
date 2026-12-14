@@ -41,7 +41,7 @@ export default {
       items: [
         page("/usage/requests", "依頼の出し方と作業の粒度", "Phrasing requests"),
         page("/usage/clarifications", "作業前の質問と範囲の確認", "Questions and scope"),
-        page("/usage/merge-check-in", "マージの確認", "The merge check-in"),
+        page("/usage/merge-check-in", "プルリクエストとマージ", "Pull requests and merging"),
         page("/usage/deploy-check-in", "リリースとデプロイの確認", "Release and deploy check-ins"),
         page("/usage/relay", "他のモデルに作業を任せる", "Handing work to other models"),
       ],

@@ -33,7 +33,7 @@ Copy the shape that matches your project into `.workaholic/deployments.md` and r
 
 ### Shape 1: Deploy automatically on merge
 
-Stating explicitly that pushing or merging `main` triggers deployment tells the agent to combine merge and deploy into a single up-front check-in before merging:
+Stating explicitly that pushing or merging `main` triggers deployment tells the agent to ask the deploy question before merging, as a single check-in:
 
 ```markdown
 # Deployments

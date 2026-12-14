@@ -11,7 +11,7 @@ layout layered down
 node Base label "Your base checkout\nstays untouched"
 node Create label "Create worktree\nand work branch"
 node Edit label "Edit, run checks\nand commit"
-node Merge label "Merge into base\nafter your yes"
+node Merge label "Pull request, review\nand merge"
 node Remove label "Remove worktree\nand work branch"
 Base -> Create
 Create -> Edit
@@ -52,4 +52,4 @@ Commits on the work branch are organized into reviewable units rather than noisy
 
 Before starting a new change, the agent runs `git worktree list` to check whether a worktree for the task already exists. If one is present, it resumes work there rather than opening a second branch.
 
-Once you approve a merge into the base branch and the merge succeeds, the agent deletes `.worktrees/<slug>` and removes the `work/<slug>` branch automatically. If an interrupted session leaves an unused worktree behind, see [Troubleshooting](/help/troubleshooting) for cleanup options, or read [Change records and pull requests](/repository/change-records) next.
+Once the reviewed pull request is merged into the base branch, the agent deletes `.worktrees/<slug>` and removes the `work/<slug>` branch automatically. If an interrupted session leaves an unused worktree behind, see [Troubleshooting](/help/troubleshooting) for cleanup options, or read [Change records and pull requests](/repository/change-records) next.

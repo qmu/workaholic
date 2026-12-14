@@ -30,7 +30,7 @@ Closing a record with `status: done` or `status: dropped` rather than deleting i
 
 ## Does workaholic run unattended loops, scheduled jobs, or Slack bots?
 
-No. workaholic is strictly a work manual for interactive development where a human states what they want in plain words and makes merge and deploy decisions with clear evidence. Unattended automation loops, schedulers, and chat delivery integrations are deliberately outside its scope.
+No. workaholic is strictly a work manual for interactive development where a human states what they want in plain words and makes release and deploy decisions with clear evidence. Unattended automation loops, schedulers, and chat delivery integrations are deliberately outside its scope.
 
 ## What license does workaholic use, and where do we report issues?
 

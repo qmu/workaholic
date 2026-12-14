@@ -6,11 +6,14 @@
   "account_id": "71b971190c5a744789cd49f08ab9ff73",
   "compatibility_date": "2026-08-01",
   "workers_dev": false,
+  "main": "./worker/pane.ts",
   "routes": [
     { "pattern": "workaholic.qmu.co.jp", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*.pane.json"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }

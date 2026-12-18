@@ -79,4 +79,7 @@ export default {
   dev: { allowedHosts: ["localhost"] },
   partners: qmuSites,
   embedders: qmuSites,
+  // the public origin: canonical links are absolute and the
+  // build writes the sitemap and robots.txt line
+  url: "https://workaholic.qmu.co.jp",
 };
